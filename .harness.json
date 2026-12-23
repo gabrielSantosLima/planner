@@ -1,0 +1,82 @@
+{
+  "harness": {
+    "version": 2,
+    "commit": "213068fdeb084e44ee1fe0f2c8ac06de2a2456c5"
+  },
+  "project": {
+    "name": "Planner",
+    "slug": "planner",
+    "description": "An Android app for expense control and planning.",
+    "type": "mobile",
+    "license": "MIT",
+    "owner": "gabrielSantosLima",
+    "repo": "gabrielSantosLima/planner"
+  },
+  "git": {
+    "commitAutonomy": "commit-and-push-when-asked",
+    "defaultBranch": "main"
+  },
+  "quality": {
+    "checks": [],
+    "ciDepth": "release-only",
+    "os": [
+      "ubuntu-latest"
+    ]
+  },
+  "version": {
+    "source": "tags"
+  },
+  "release": {
+    "trigger": "workflow_dispatch",
+    "notesLanguage": "en",
+    "sections": [
+      "features",
+      "fixes",
+      "chores",
+      "other",
+      "known-issues"
+    ],
+    "attachArtifacts": false
+  },
+  "deploy": {
+    "target": "none",
+    "trigger": "manual",
+    "artifact": "dist"
+  },
+  "skills": [
+    "commit-and-push",
+    "release-summary",
+    "release",
+    "update-harness",
+    "add-skill"
+  ],
+  "skillsSource": {
+    "mode": "copy",
+    "path": ".agents",
+    "url": "git@github.com:gabrielSantosLima/harness.git"
+  },
+  "hygiene": {
+    "pullRequestTemplate": true,
+    "codeowners": true,
+    "codeownersOwner": "@gabrielSantosLima"
+  },
+  "ignore": [
+    "PLAN.md",
+    "NOTES.md",
+    "*.local.md",
+    ".env",
+    ".env.*",
+    "client_secrets.json",
+    "secrets.json",
+    "*.pem",
+    "*.key",
+    "dist/",
+    "build/",
+    "node_modules/",
+    "target/",
+    ".venv/",
+    "__pycache__/",
+    ".DS_Store",
+    "Thumbs.db"
+  ]
+}

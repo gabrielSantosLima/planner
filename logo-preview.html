@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planner — 3 versões de logo</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f3f9;
+      --text: #11131a;
+      --muted: #5b6172;
+      --line: #dfe3ec;
+      --accent: #1e4b7a;
+      --risk: #b42318;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0e14;
+        --surface: #131823;
+        --surface-2: #1a2130;
+        --text: #eef1f7;
+        --muted: #9aa2b4;
+        --line: #2a3140;
+        --accent: #8fb8ff;
+        --risk: #ff9c8f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { max-width: 1180px; margin: 0 auto; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { margin: 0 0 6px; font-size: 1.9rem; }
+    .lede { margin: 0 0 24px; color: var(--muted); max-width: 75ch; }
+    .compare-wrap { overflow-x: auto; margin-bottom: 32px; }
+    .compare { width: 100%; min-width: 720px; border-collapse: collapse; font-size: .9rem; }
+    .compare th, .compare td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
+    .compare th { color: var(--muted); font-weight: 600; }
+    .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      --primary: #1e4b7a;
+      --primary-dark: #8fb8ff;
+      --tint: #eaf2ff;
+      --stage-dark: #0b1220;
+    }
+    .card.v2 { --primary: #0f766e; --primary-dark: #5eead4; --tint: #e6fffb; --stage-dark: #071a17; }
+    .card.v3 { --primary: #5b21b6; --primary-dark: #c4b5fd; --tint: #f3edff; --stage-dark: #120b24; }
+    .card h3 { margin: 2px 0 4px; font-size: 1.25rem; }
+    .tag { color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .note { margin: 0 0 14px; color: var(--muted); font-size: .82rem; }
+    .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .surface { display: grid; place-items: center; min-height: 168px; border: 1px solid var(--line); border-radius: 12px; }
+    .surface.light { background: #ffffff; }
+    .surface.dark { background: var(--stage-dark); border-color: transparent; }
+    .surface .mark { width: 104px; height: 104px; color: var(--primary); }
+    .surface.dark .mark { color: var(--primary-dark); }
+    .appicon-row { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .appicon {
+      width: 72px; height: 72px; border-radius: 18px; display: grid; place-items: center;
+      background: var(--primary); box-shadow: 0 6px 16px rgb(0 0 0 / .18);
+    }
+    .appicon .mark { width: 48px; height: 48px; color: #ffffff; }
+    .appicon.circle { border-radius: 50%; background: var(--tint); box-shadow: 0 0 0 1px var(--line); }
+    .appicon.circle .mark { color: var(--primary); }
+    .appicon-caption { color: var(--muted); font-size: .82rem; max-width: 30ch; }
+    .sizes-label { margin: 0 0 6px; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+    .sizes { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 16px; margin: 0 0 16px; padding-bottom: 4px; color: var(--muted); font-size: .72rem; }
+    .sizes figure { margin: 0; text-align: center; flex: 0 0 auto; }
+    .sizes .mark { display: block; margin: 0 auto 5px; color: var(--primary); }
+    .palette { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .palette li { display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--muted); }
+    .swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line); flex: 0 0 auto; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; margin: 0; font-size: .86rem; }
+    dt { color: var(--muted); white-space: nowrap; }
+    dd { margin: 0; }
+    .risk { color: var(--risk); }
+    .footnote { margin-top: 28px; color: var(--muted); font-size: .82rem; }
+    .mark { display: block; fill: currentColor; }
+    @media (prefers-color-scheme: dark) {
+      .sizes .mark { color: var(--primary-dark); }
+    }
+    @media (max-width: 420px) {
+      .stage { grid-template-columns: 1fr; }
+      .surface { min-height: 140px; }
+      .appicon-row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="mark-v1" viewBox="-111 -111 222 222">
+        <path d="M-96 -26.29L-24 -69.79Q0 -84.29 24 -69.79L96 -26.29L96 6.96L24 -36.54Q0 -51.04 -24 -36.54L-96 6.96ZM-96 12.37L-24 -31.13Q0 -45.63 24 -31.13L96 12.37L96 45.63L24 2.13Q0 -12.37 -24 2.13L-96 45.63ZM-96 51.04L-24 7.54Q0 -6.96 24 7.54L96 51.04L96 84.29L24 40.79Q0 26.29 -24 40.79L-96 84.29Z"/>
+      </symbol>
+      <symbol id="mark-v2" viewBox="-111 -111 222 222">
+        <path d="M38.29 -90.21A98 98 0 1 1 -38.29 90.21A98 98 0 1 1 38.29 -90.21ZM29.91 -70.47A86.15 86.15 0 1 0 -37.41 88.14A86.15 86.15 0 1 0 29.91 -70.47ZM23.06 -54.32A76.46 76.46 0 1 1 -36.69 86.44A76.46 76.46 0 1 1 23.06 -54.32ZM14.68 -34.59A64.62 64.62 0 1 0 -35.81 84.37A64.62 64.62 0 1 0 14.68 -34.59ZM7.83 -18.44A54.92 54.92 0 1 1 -35.09 82.68A54.92 54.92 0 1 1 7.83 -18.44ZM-0.55 1.3A43.08 43.08 0 1 0 -34.21 80.6A43.08 43.08 0 1 0 -0.55 1.3ZM-7.41 17.45A33.38 33.38 0 1 1 -33.49 78.91A33.38 33.38 0 1 1 -7.41 17.45ZM-15.78 37.18A21.54 21.54 0 1 0 -32.62 76.84A21.54 21.54 0 1 0 -15.78 37.18ZM-22.64 53.33A11.85 11.85 0 1 1 -31.9 75.14A11.85 11.85 0 1 1 -22.64 53.33Z"/>
+      </symbol>
+      <symbol id="mark-v3" viewBox="70 70 860 860">
+        <path d="M552 154Q565 154 584 157Q603 161 614 165Q624 169 635 174Q646 180 658 188Q671 195 679 202Q688 208 689 210Q690 212 693 214Q695 215 699 219Q702 223 704 224Q707 225 714 232Q721 240 723 242Q724 245 729 249Q733 253 734 255Q736 258 738 260Q741 262 742 264Q743 267 750 274Q757 281 770 301Q784 320 799 347Q815 374 825 394Q835 415 844 436Q852 457 860 485Q869 514 873 541Q878 568 878 588Q878 608 875 623Q873 637 868 651Q864 664 859 673Q854 682 847 692Q840 702 833 708Q826 715 818 720Q810 725 800 730Q791 735 780 738Q770 741 755 744Q741 746 724 746Q707 746 676 741Q645 736 619 729Q593 722 565 712Q536 702 486 684Q437 665 407 655Q377 645 359 641Q340 636 326 634Q313 632 300 631Q288 630 278 632Q268 634 264 636Q260 638 259 640Q258 642 255 650Q253 658 253 669Q253 681 254 687Q255 693 257 700Q259 707 263 715L267 722L271 722Q275 721 278 717L282 712L278 695Q273 678 274 669Q274 659 276 656Q279 653 283 652Q288 651 299 652Q310 652 332 657Q355 661 370 666L385 671L387 674Q388 677 388 679Q387 681 376 712Q365 743 358 758Q350 773 341 788Q332 802 322 813Q311 824 298 832Q284 840 274 843Q263 846 251 847Q240 848 227 845Q214 842 203 836Q191 829 188 826Q184 822 181 820Q178 819 169 808Q160 797 156 790Q152 784 148 774Q143 765 138 752Q134 740 129 714Q124 689 124 664Q125 639 129 623Q132 606 139 592Q146 577 153 566Q160 556 162 555Q164 553 167 549Q171 544 173 543Q176 542 182 536Q189 530 200 524Q211 518 225 513Q240 507 262 504Q283 501 301 502Q319 503 337 505Q354 508 377 513Q399 518 423 525Q447 532 514 557Q580 581 616 593Q652 605 668 609Q683 612 698 615Q712 617 725 617Q737 616 740 615Q742 615 745 611Q747 608 748 604Q749 600 749 587Q749 574 747 563Q745 552 741 536Q737 520 726 492Q715 463 703 439Q690 414 679 396Q668 379 654 360Q639 341 623 325Q607 309 598 302Q589 296 578 290Q567 285 559 284Q551 283 543 286Q535 289 527 296Q520 303 513 313Q507 322 496 342Q485 362 478 378Q471 395 460 428Q449 461 444 478Q439 495 437 500L435 504L432 505Q430 505 402 498Q374 490 345 486Q316 481 313 480Q311 478 311 476Q311 474 316 455Q321 437 334 399Q346 362 356 337Q365 313 375 293Q385 273 396 257Q406 240 415 228Q424 216 434 206Q444 197 456 188Q469 178 487 170Q505 161 522 158Q539 154 552 154Z" fill-rule="evenodd"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main>
+    <h1>Planner — 3 versões de logo</h1>
+    <p class="lede">
+      Três direções conceituais para um app Android de controle e planejamento de gastos.
+      As marcas abaixo foram geradas com as ferramentas do fffuel (<strong>mmmark</strong> e <strong>sssculpt</strong>)
+      e são esboços para comparação — nenhum arquivo final de logo foi criado ainda.
+      Escolha a versão que deve virar a logo do projeto (ou peça uma combinação/ajuste).
+    </p>
+
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Versão</th>
+            <th>Nome</th>
+            <th>Conceito</th>
+            <th>Geometria</th>
+            <th>Tipografia</th>
+            <th>Risco</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>V1</td>
+            <td>Camadas</td>
+            <td>Faixas empilhadas representam categorias de gastos e um orçamento organizado em camadas.</td>
+            <td>mmmark Stack, 3 faixas dobradas em paralelo, grade 222×222.</td>
+            <td>Só símbolo; wordmark opcional "Planner".</td>
+            <td>Pode lembrar um ícone genérico de camadas/banco de dados, posto militar ou “avançar”.</td>
+          </tr>
+          <tr>
+            <td>V2</td>
+            <td>Ciclo</td>
+            <td>Anéis concêntricos deslocados lembram uma moeda, uma meta e os ciclos mensais de planejamento.</td>
+            <td>mmmark Orbit, 9 anéis concêntricos deslocados, grade 222×222.</td>
+            <td>Só símbolo; wordmark opcional "Planner".</td>
+            <td>Anéis concêntricos são um motivo comum em finanças/metas; pode parecer alvo, concha ou digital.</td>
+          </tr>
+          <tr>
+            <td>V3</td>
+            <td>Laço</td>
+            <td>Um laço contínuo projetado de uma escultura 3D sugere continuidade e um plano que se fecha.</td>
+            <td>sssculpt Loop, silhueta única de traço contínuo; margem óptica ajustada no preview.</td>
+            <td>Só símbolo; wordmark opcional "Planner".</td>
+            <td>Menos literal sobre dinheiro; o vão interno fecha em 16 px; precisa de redesenho final.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="grid">
+      <article class="card v1">
+        <span class="tag">V1</span>
+        <h3>Camadas</h3>
+        <p class="note">Esboço conceitual gerado com fffuel mmmark — não é a arte final.</p>
+        <div class="stage">
+          <div class="surface light">
+            <svg class="mark" role="img" aria-label="V1 Camadas sobre fundo claro"><use href="#mark-v1"/></svg>
+          </div>
+          <div class="surface dark">
+            <svg class="mark" role="img" aria-label="V1 Camadas sobre fundo escuro"><use href="#mark-v1"/></svg>
+          </div>
+        </div>
+<div class="appicon-row">
+          <div class="appicon" aria-hidden="true">
+            <svg class="mark" aria-hidden="true"><use href="#mark-v1"/></svg>
+          </div>
+          <div class="appicon circle" aria-hidden="true">
+            <svg class="mark" aria-hidden="true"><use href="#mark-v1"/></svg>
+          </div>
+          <p class="appicon-caption">Ícone do app: máscara squircle com marca branca e máscara circular adaptativa com a cor primária sobre tinta clara.</p>
+        </div>
+        <p class="sizes-label">Teste de tamanho (16 · 24 · 32 · 64 · 200 px)</p>
+        <div class="sizes" aria-label="Teste de tamanho V1">
+          <figure><svg class="mark" aria-hidden="true" width="16" height="16"><use href="#mark-v1"/></svg><figcaption>16</figcaption></figure>
+          <figure><svg class="mark" aria-hidden="true" width="24" height="24"><use href="#mark-v1"/></svg><figcaption>24</figcaption></figure>
+          <figure><svg class="mark" aria-hidden="true" width="32" height="32"><use href="#mark-v1"/></svg><figcaption>32</figcaption></figure>
+          <figure><svg class="mark" aria-hidden="true" width="64" height="64"><use href="#mark-v1"/></svg><figcaption>64</figcaption></figure>
+          <figure><svg class="mark" aria-hidden="true" width="200" height="200"><use href="#mark-v1"/></svg><figcaption>200</figcaption></figure>
+        </div>
+        <ul class="palette">
+          <li><span class="swatch" style="background:#1e4b7a"></span>#1E4B7A primária</li>
+          <li><span class="swatch" style="background:#8fb8ff"></span>#8FB8FF marca no escuro</li>
+          <li><span class="swatch" style="background:#eaf2ff"></span>#EAF2FF fundo do ícone circular</li>
+          <li><span class="swatch" style="background:#0b1220"></span>#0B1220 superfície escura</li>
+        </ul>
+        <dl>
+          <dt>Conceito</dt><dd>Camadas de orçamento organizadas em faixas paralelas.</dd>
+          <dt>Geometria</dt><dd>3 faixas dobradas em paralelo com dobras curvas no topo e cortes retos nas pontas; espaçamento uniforme; grade 222×222.</dd>
+          <dt>Tipografia</dt><dd>Só símbolo; pode receber wordmark "Planner" em sans-serif semibold.</dd>
+          <dt>Tamanho pequeno</dt><dd>A silhueta permanece reconhecível em 16 px, mas os vãos entre as faixas se fecham; ideal a partir de 24 px.</dd>
+          <dt>Risco</dt><dd class="risk">Pode ser confundida com um ícone genérico de camadas/banco de dados, posto militar ou “avançar”.</dd>
+        </dl>
+      </article>
+
+      <article class="card v2">
+        <span class="tag">V2</span>
+        <h3>Ciclo</h3>
+        <p class="note">Esboço conceitual gerado com fffuel mmmark — não é a arte final.</p>
+        <div class="stage">
+          <div class="surface light">
+            <svg class="mark" role="img" aria-label="V2 Ciclo sobre fundo claro"><use href="#mark-v2"/></svg>
+          </div>
+          <div class="surface dark">
+            <svg class="mark" role="img" aria-label="V2 Ciclo sobre fundo escuro"><use href="#mark-v2"/></svg>
+          </div>
+        </div>
+<div class="appicon-row">
+          <div class="appicon" aria-hidden="true">
+            <svg class="mark" aria-hidden="true"><use href="#mark-v2"/></svg>
+          </div>
+          <div class="appicon circle" aria-hidden="true">
+            <svg class="mark" aria-hidden="true"><use href="#mark-v2"/></svg>
+          </div>
+          <p class="appicon-caption">Ícone do app: máscara squircle com marca branca e máscara circular adaptativa com a cor primária sobre tinta clara.</p>
+        </div>
+        <p class="sizes-label">Teste de tamanho (16 · 24 · 32 · 64 · 200 px)</p>
+        <div class="sizes" aria-label="Teste de tamanho V2">
+          <figure><svg class="mark" aria-hidden="true" width="16" height="16"><use href="#mark-v2"/></svg><figcaption>16</figcaption></figure>
+          <figure><svg class="mark" aria-hidden="true" width="24" height="24"><use href="#mark-v2"/></svg><figcaption>24</figcaption></figure>
+          <figure><svg class="mark" aria-hidden="true" width="32" height="32"><use href="#mark-v2"/></svg><figcaption>32</figcaption></figure>
+          <figure><svg class="mark" aria-hidden="true" width="64" height="64"><use href="#mark-v2"/></svg><figcaption>64</figcaption></figure>
+          <figure><svg class="mark" aria-hidden="true" width="200" height="200"><use href="#mark-v2"/></svg><figcaption>200</figcaption></figure>
+        </div>
+        <ul class="palette">
+          <li><span class="swatch" style="background:#0f766e"></span>#0F766E primária</li>
+          <li><span class="swatch" style="background:#5eead4"></span>#5EEAD4 marca no escuro</li>
+          <li><span class="swatch" style="background:#e6fffb"></span>#E6FFFB fundo do ícone circular</li>
+          <li><span class="swatch" style="background:#071a17"></span>#071A17 superfície escura</li>
+        </ul>
+        <dl>
+          <dt>Conceito</dt><dd>Moeda, meta e ciclo mensal em anéis concêntricos deslocados.</dd>
+          <dt>Geometria</dt><dd>9 anéis de espessura uniforme com centro deslocado; grade 222×222.</dd>
+          <dt>Tipografia</dt><dd>Só símbolo; pode receber wordmark "Planner" em sans-serif semibold.</dd>
+          <dt>Tamanho pequeno</dt><dd>A silhueta externa lê em 16 px, mas os anéis internos se fundem; funciona melhor em 32 px ou mais.</dd>
+          <dt>Risco</dt><dd class="risk">Motivo comum em finanças/metas; pode parecer um alvo, concha ou impressão digital.</dd>
+        </dl>
+      </article>
+
+      <article class="card v3">
+        <span class="tag">V3</span>
+        <h3>Laço</h3>
+        <p class="note">Esboço conceitual gerado com fffuel sssculpt — não é a arte final.</p>
+        <div class="stage">
+          <div class="surface light">
+            <svg class="mark" role="img" aria-label="V3 Laço sobre fundo claro"><use href="#mark-v3"/></svg>
+          </div>
+          <div class="surface dark">
+            <svg class="mark" role="img" aria-label="V3 Laço sobre fundo escuro"><use href="#mark-v3"/></svg>
+          </div>
+        </div>
+<div class="appicon-row">
+          <div class="appicon" aria-hidden="true">
+            <svg class="mark" aria-hidden="true"><use href="#mark-v3"/></svg>
+          </div>
+          <div class="appicon circle" aria-hidden="true">
+            <svg class="mark" aria-hidden="true"><use href="#mark-v3"/></svg>
+          </div>
+          <p class="appicon-caption">Ícone do app: máscara squircle com marca branca e máscara circular adaptativa com a cor primária sobre tinta clara.</p>
+        </div>
+        <p class="sizes-label">Teste de tamanho (16 · 24 · 32 · 64 · 200 px)</p>
+        <div class="sizes" aria-label="Teste de tamanho V3">
+          <figure><svg class="mark" aria-hidden="true" width="16" height="16"><use href="#mark-v3"/></svg><figcaption>16</figcaption></figure>
+          <figure><svg class="mark" aria-hidden="true" width="24" height="24"><use href="#mark-v3"/></svg><figcaption>24</figcaption></figure>
+          <figure><svg class="mark" aria-hidden="true" width="32" height="32"><use href="#mark-v3"/></svg><figcaption>32</figcaption></figure>
+          <figure><svg class="mark" aria-hidden="true" width="64" height="64"><use href="#mark-v3"/></svg><figcaption>64</figcaption></figure>
+          <figure><svg class="mark" aria-hidden="true" width="200" height="200"><use href="#mark-v3"/></svg><figcaption>200</figcaption></figure>
+        </div>
+        <ul class="palette">
+          <li><span class="swatch" style="background:#5b21b6"></span>#5B21B6 primária</li>
+          <li><span class="swatch" style="background:#c4b5fd"></span>#C4B5FD marca no escuro</li>
+          <li><span class="swatch" style="background:#f3edff"></span>#F3EDFF fundo do ícone circular</li>
+          <li><span class="swatch" style="background:#120b24"></span>#120B24 superfície escura</li>
+        </ul>
+        <dl>
+          <dt>Conceito</dt><dd>Laço contínuo: planejamento que se fecha e recomeça a cada ciclo.</dd>
+          <dt>Geometria</dt><dd>Silhueta única projetada de uma escultura 3D Loop; margem óptica adicionada para alinhar o tamanho visual.</dd>
+          <dt>Tipografia</dt><dd>Só símbolo; pode receber wordmark "Planner" em sans-serif semibold.</dd>
+          <dt>Tamanho pequeno</dt><dd>Em 16 px o laço vira um traço fino e pouco legível; a marca só passa a ler bem a partir de 32 px.</dd>
+          <dt>Risco</dt><dd class="risk">Menos literal sobre dinheiro; o detalhe interno pode desaparecer em tamanhos muito pequenos; precisa de redesenho vetorial final.</dd>
+        </dl>
+      </article>
+    </section>
+
+    <p class="footnote">
+      Marcas geradas localmente com as ferramentas do fffuel (mmmark e sssculpt); arte gerada é livre para uso pessoal e comercial, sem atribuição, e não pode ser revendida/redistribuída como asset bruto.
+      Este arquivo é uma prévia de trabalho — a versão escolhida será transformada nos SVGs finais depois da sua aprovação.
+    </p>
+  </main>
+</body>
+</html>
