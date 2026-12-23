@@ -17,3 +17,10 @@ target/
 __pycache__/
 .DS_Store
 Thumbs.db
+local.properties
+.gradle/
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
