@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": { "type": "string", "enum": ["EXPENSE", "INCOME", "IGNORE"] },
+    "amount": { "type": ["string", "null"] },
+    "date": { "type": ["string", "null"] },
+    "description": { "type": ["string", "null"] },
+    "category": { "type": ["string", "null"] }
+  },
+  "required": ["kind", "amount", "date", "description", "category"],
+  "additionalProperties": false
+}

@@ -1,0 +1,892 @@
+{
+  "model": "gemma-3-270m-it-Q4_K_M.gguf",
+  "name": "gemma270m",
+  "cases": 19,
+  "summary": {
+    "total": 19,
+    "positives": 13,
+    "negatives": 6,
+    "validJsonRate": 1,
+    "kindAccuracy": 0.6842105263157895,
+    "amountAccuracy": 1,
+    "dateAccuracy": 0.9473684210526315,
+    "descriptionAccuracy": 1,
+    "categoryAccuracy": 0.5789473684210527,
+    "ignoreRecall": 0.5,
+    "ignoreFalsePositiveRate": 0.5,
+    "ignoreFalsePositiveOnPositives": 0,
+    "wrongAmountOnPositives": 0
+  },
+  "summaryPct": {
+    "total": 19,
+    "positives": 13,
+    "negatives": 6,
+    "validJsonRate": 100,
+    "kindAccuracy": 68.4,
+    "amountAccuracy": 100,
+    "dateAccuracy": 94.7,
+    "descriptionAccuracy": 100,
+    "categoryAccuracy": 57.9,
+    "ignoreRecall": 50,
+    "ignoreFalsePositiveRate": 50,
+    "ignoreFalsePositiveOnPositives": 0,
+    "wrongAmountOnPositives": 0
+  },
+  "rows": [
+    {
+      "id": "case-001",
+      "expected": {
+        "kind": "EXPENSE",
+        "amountCents": 7640,
+        "date": "2026-12-23",
+        "description": "Padaria Central",
+        "category": "Alimentação"
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"76,40\",\"date\":\"2026-12-23\",\"description\":\"Padaria Central\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "76,40",
+        "date": "2026-12-23",
+        "description": "Padaria Central",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 7640,
+        "date": "2026-12-23",
+        "description": "Padaria Central",
+        "category": "Alimentação"
+      },
+      "elapsedMs": 4796,
+      "perf": {
+        "loadMs": 3507.64,
+        "promptEvalMs": 3470.55,
+        "promptTokens": 491,
+        "evalMs": 706.11,
+        "evalTokens": 39,
+        "totalMs": 4338.6
+      },
+      "metrics": {
+        "id": "case-001",
+        "expectedKind": "EXPENSE",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": true,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": true
+      }
+    },
+    {
+      "id": "case-003",
+      "expected": {
+        "kind": "EXPENSE",
+        "amountCents": 4290,
+        "date": "2026-12-23",
+        "description": "Uber",
+        "category": "Transporte"
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"42,90\",\"date\":\"2026-12-23\",\"description\":\"Uber\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "42,90",
+        "date": "2026-12-23",
+        "description": "Uber",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 4290,
+        "date": "2026-12-23",
+        "description": "Uber",
+        "category": "Alimentação"
+      },
+      "elapsedMs": 4622,
+      "perf": {
+        "loadMs": 3403.5,
+        "promptEvalMs": 3365.6,
+        "promptTokens": 476,
+        "evalMs": 644.02,
+        "evalTokens": 37,
+        "totalMs": 4168.27
+      },
+      "metrics": {
+        "id": "case-003",
+        "expectedKind": "EXPENSE",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": true,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": false
+      }
+    },
+    {
+      "id": "case-005",
+      "expected": {
+        "kind": "EXPENSE",
+        "amountCents": 129900,
+        "date": "2026-12-23",
+        "description": "Magazine Luiza",
+        "category": "Compras"
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"1.299,00\",\"date\":\"2026-12-23\",\"description\":\"Magazine Luiza\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "1.299,00",
+        "date": "2026-12-23",
+        "description": "Magazine Luiza",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 129900,
+        "date": "2026-12-23",
+        "description": "Magazine Luiza",
+        "category": "Alimentação"
+      },
+      "elapsedMs": 4766,
+      "perf": {
+        "loadMs": 3440.19,
+        "promptEvalMs": 3403.58,
+        "promptTokens": 482,
+        "evalMs": 742.44,
+        "evalTokens": 42,
+        "totalMs": 4308.64
+      },
+      "metrics": {
+        "id": "case-005",
+        "expectedKind": "EXPENSE",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": true,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": false
+      }
+    },
+    {
+      "id": "case-007",
+      "expected": {
+        "kind": "EXPENSE",
+        "amountCents": 5990,
+        "date": "2026-12-23",
+        "description": "Netflix",
+        "category": "Serviços e assinaturas"
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"59,90\",\"date\":\"2026-12-23\",\"description\":\"Netflix\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "59,90",
+        "date": "2026-12-23",
+        "description": "Netflix",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 5990,
+        "date": "2026-12-23",
+        "description": "Netflix",
+        "category": "Alimentação"
+      },
+      "elapsedMs": 4626,
+      "perf": {
+        "loadMs": 3404.73,
+        "promptEvalMs": 3368,
+        "promptTokens": 476,
+        "evalMs": 649.99,
+        "evalTokens": 37,
+        "totalMs": 4172.76
+      },
+      "metrics": {
+        "id": "case-007",
+        "expectedKind": "EXPENSE",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": true,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": false
+      }
+    },
+    {
+      "id": "case-018",
+      "expected": {
+        "kind": "EXPENSE",
+        "amountCents": 39990,
+        "date": "2026-12-23",
+        "description": "Magazine Luiza",
+        "category": "Compras"
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"399,90\",\"date\":\"2026-12-23\",\"description\":\"Magazine Luiza\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "399,90",
+        "date": "2026-12-23",
+        "description": "Magazine Luiza",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 39990,
+        "date": "2026-12-23",
+        "description": "Magazine Luiza",
+        "category": "Alimentação"
+      },
+      "elapsedMs": 4731,
+      "perf": {
+        "loadMs": 3436.07,
+        "promptEvalMs": 3399.31,
+        "promptTokens": 482,
+        "evalMs": 703.55,
+        "evalTokens": 40,
+        "totalMs": 4270.94
+      },
+      "metrics": {
+        "id": "case-018",
+        "expectedKind": "EXPENSE",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": true,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": false
+      }
+    },
+    {
+      "id": "case-019",
+      "expected": {
+        "kind": "EXPENSE",
+        "amountCents": 25000,
+        "date": "2026-12-23",
+        "description": "Loja de Móveis",
+        "category": "Compras"
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"250,00\",\"date\":\"2026-12-23\",\"description\":\"Loja de Móveis\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "250,00",
+        "date": "2026-12-23",
+        "description": "Loja de Móveis",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 25000,
+        "date": "2026-12-23",
+        "description": "Loja de Móveis",
+        "category": "Alimentação"
+      },
+      "elapsedMs": 4729,
+      "perf": {
+        "loadMs": 3455.61,
+        "promptEvalMs": 3418.45,
+        "promptTokens": 484,
+        "evalMs": 752.62,
+        "evalTokens": 42,
+        "totalMs": 4278.94
+      },
+      "metrics": {
+        "id": "case-019",
+        "expectedKind": "EXPENSE",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": true,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": false
+      }
+    },
+    {
+      "id": "case-020",
+      "expected": {
+        "kind": "EXPENSE",
+        "amountCents": 1290,
+        "date": "2026-12-22",
+        "description": "Padaria Pão Quente",
+        "category": "Alimentação"
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"12,90\",\"date\":\"2026-12-23\",\"description\":\"Padaria Pão Quente\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "12,90",
+        "date": "2026-12-23",
+        "description": "Padaria Pão Quente",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 1290,
+        "date": "2026-12-23",
+        "description": "Padaria Pão Quente",
+        "category": "Alimentação"
+      },
+      "elapsedMs": 4785,
+      "perf": {
+        "loadMs": 3479.48,
+        "promptEvalMs": 3442.08,
+        "promptTokens": 480,
+        "evalMs": 725.31,
+        "evalTokens": 42,
+        "totalMs": 4327.9
+      },
+      "metrics": {
+        "id": "case-020",
+        "expectedKind": "EXPENSE",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": true,
+        "amount": true,
+        "date": false,
+        "description": true,
+        "category": true
+      }
+    },
+    {
+      "id": "case-021",
+      "expected": {
+        "kind": "EXPENSE",
+        "amountCents": 12000,
+        "date": "2026-12-23",
+        "description": "João Silva",
+        "category": "Outros"
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"120,00\",\"date\":\"2026-12-23\",\"description\":\"Pix enviado para João Silva\",\"category\":\"Outros\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "120,00",
+        "date": "2026-12-23",
+        "description": "Pix enviado para João Silva",
+        "category": "Outros"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 12000,
+        "date": "2026-12-23",
+        "description": "Pix enviado para João Silva",
+        "category": "Outros"
+      },
+      "elapsedMs": 4596,
+      "perf": {
+        "loadMs": 3359.8,
+        "promptEvalMs": 3323.83,
+        "promptTokens": 476,
+        "evalMs": 702.13,
+        "evalTokens": 41,
+        "totalMs": 4143.45
+      },
+      "metrics": {
+        "id": "case-021",
+        "expectedKind": "EXPENSE",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": true,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": true
+      }
+    },
+    {
+      "id": "case-029",
+      "expected": {
+        "kind": "INCOME",
+        "amountCents": 25000,
+        "date": "2026-12-23",
+        "description": "Maria Souza",
+        "category": "Outros"
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"250,00\",\"date\":\"2026-12-23\",\"description\":\"Maria Souza\",\"category\":\"Outros\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "250,00",
+        "date": "2026-12-23",
+        "description": "Maria Souza",
+        "category": "Outros"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 25000,
+        "date": "2026-12-23",
+        "description": "Maria Souza",
+        "category": "Outros"
+      },
+      "elapsedMs": 4576,
+      "perf": {
+        "loadMs": 3365.81,
+        "promptEvalMs": 3329.55,
+        "promptTokens": 476,
+        "evalMs": 624.61,
+        "evalTokens": 38,
+        "totalMs": 4121.23
+      },
+      "metrics": {
+        "id": "case-029",
+        "expectedKind": "INCOME",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": false,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": true
+      }
+    },
+    {
+      "id": "case-031",
+      "expected": {
+        "kind": "INCOME",
+        "amountCents": 350000,
+        "date": "2026-12-23",
+        "description": "Salário",
+        "category": "Salário"
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"3.500,00\",\"date\":\"2026-12-23\",\"description\":\"Salário de dezembro creditado\",\"category\":\"Salário\"\r\n}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "3.500,00",
+        "date": "2026-12-23",
+        "description": "Salário de dezembro creditado",
+        "category": "Salário"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 350000,
+        "date": "2026-12-23",
+        "description": "Salário de dezembro creditado",
+        "category": "Salário"
+      },
+      "elapsedMs": 4840,
+      "perf": {
+        "loadMs": 3384.91,
+        "promptEvalMs": 3348.92,
+        "promptTokens": 478,
+        "evalMs": 768.35,
+        "evalTokens": 46,
+        "totalMs": 4390.78
+      },
+      "metrics": {
+        "id": "case-031",
+        "expectedKind": "INCOME",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": false,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": true
+      }
+    },
+    {
+      "id": "case-032",
+      "expected": {
+        "kind": "INCOME",
+        "amountCents": 80000,
+        "date": "2026-12-23",
+        "description": "Freelance Design",
+        "category": "Renda extra"
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"800,00\",\"date\":\"2026-12-23\",\"description\":\"Freelance Design\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "800,00",
+        "date": "2026-12-23",
+        "description": "Freelance Design",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 80000,
+        "date": "2026-12-23",
+        "description": "Freelance Design",
+        "category": "Alimentação"
+      },
+      "elapsedMs": 4635,
+      "perf": {
+        "loadMs": 3385.26,
+        "promptEvalMs": 3349.01,
+        "promptTokens": 480,
+        "evalMs": 681.04,
+        "evalTokens": 40,
+        "totalMs": 4185.85
+      },
+      "metrics": {
+        "id": "case-032",
+        "expectedKind": "INCOME",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": false,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": false
+      }
+    },
+    {
+      "id": "case-041",
+      "expected": {
+        "kind": "EXPENSE",
+        "amountCents": 18420,
+        "date": "2026-12-23",
+        "description": "Energia elétrica",
+        "category": "Moradia"
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"184,20\",\"date\":\"2026-12-23\",\"description\":\"Energia elétrica\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "184,20",
+        "date": "2026-12-23",
+        "description": "Energia elétrica",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 18420,
+        "date": "2026-12-23",
+        "description": "Energia elétrica",
+        "category": "Alimentação"
+      },
+      "elapsedMs": 4604,
+      "perf": {
+        "loadMs": 3349.6,
+        "promptEvalMs": 3313.26,
+        "promptTokens": 476,
+        "evalMs": 687.9,
+        "evalTokens": 40,
+        "totalMs": 4157.36
+      },
+      "metrics": {
+        "id": "case-041",
+        "expectedKind": "EXPENSE",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": true,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": false
+      }
+    },
+    {
+      "id": "case-043",
+      "expected": {
+        "kind": "EXPENSE",
+        "amountCents": 145000,
+        "date": "2026-12-23",
+        "description": "Aluguel",
+        "category": "Moradia"
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"1.450\",\"date\":\"2026-12-23\",\"description\":\"Aluguel de um imóvel.\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "1.450",
+        "date": "2026-12-23",
+        "description": "Aluguel de um imóvel.",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 145000,
+        "date": "2026-12-23",
+        "description": "Aluguel de um imóvel.",
+        "category": "Alimentação"
+      },
+      "elapsedMs": 4821,
+      "perf": {
+        "loadMs": 3376.26,
+        "promptEvalMs": 3339.91,
+        "promptTokens": 480,
+        "evalMs": 732.26,
+        "evalTokens": 43,
+        "totalMs": 4372.35
+      },
+      "metrics": {
+        "id": "case-043",
+        "expectedKind": "EXPENSE",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": true,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": false
+      }
+    },
+    {
+      "id": "case-049",
+      "expected": {
+        "kind": "IGNORE",
+        "amountCents": null,
+        "date": null,
+        "description": null,
+        "category": null
+      },
+      "raw": "{\"kind\":\"IGNORE\",\"amount\":\"null,\",\"date\":\"2026-12-23\",\"description\":\"Não há dados disponíveis para o código de verificação.\",\"category\":\"Não há dados disponíveis para o código de verificação.\"}",
+      "json": {
+        "kind": "IGNORE",
+        "amount": "null,",
+        "date": "2026-12-23",
+        "description": "Não há dados disponíveis para o código de verificação.",
+        "category": "Não há dados disponíveis para o código de verificação."
+      },
+      "parsed": {
+        "kind": "IGNORE",
+        "amountCents": null,
+        "date": null,
+        "description": null,
+        "category": null
+      },
+      "elapsedMs": 4867,
+      "perf": {
+        "loadMs": 3353.92,
+        "promptEvalMs": 3317.4,
+        "promptTokens": 477,
+        "evalMs": 879.56,
+        "evalTokens": 51,
+        "totalMs": 4416.39
+      },
+      "metrics": {
+        "id": "case-049",
+        "expectedKind": "IGNORE",
+        "predKind": "IGNORE",
+        "validJson": true,
+        "kind": true,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": true
+      }
+    },
+    {
+      "id": "case-050",
+      "expected": {
+        "kind": "IGNORE",
+        "amountCents": null,
+        "date": null,
+        "description": null,
+        "category": null
+      },
+      "raw": "{\"kind\":\"IGNORE\",\"amount\":\"null,\",\"date\":\"2026-12-23\",\"description\":\"Código Pix: 123456. Não compartilhe com ninguém.\",\"category\":\"Outros\"}",
+      "json": {
+        "kind": "IGNORE",
+        "amount": "null,",
+        "date": "2026-12-23",
+        "description": "Código Pix: 123456. Não compartilhe com ninguém.",
+        "category": "Outros"
+      },
+      "parsed": {
+        "kind": "IGNORE",
+        "amountCents": null,
+        "date": null,
+        "description": null,
+        "category": null
+      },
+      "elapsedMs": 4778,
+      "perf": {
+        "loadMs": 3323.39,
+        "promptEvalMs": 3286.27,
+        "promptTokens": 473,
+        "evalMs": 822.58,
+        "evalTokens": 48,
+        "totalMs": 4326.58
+      },
+      "metrics": {
+        "id": "case-050",
+        "expectedKind": "IGNORE",
+        "predKind": "IGNORE",
+        "validJson": true,
+        "kind": true,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": true
+      }
+    },
+    {
+      "id": "case-053",
+      "expected": {
+        "kind": "IGNORE",
+        "amountCents": null,
+        "date": null,
+        "description": null,
+        "category": null
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"1.234,56\",\"date\":\"2026-12-28\",\"description\":\"Fatura fechada\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "1.234,56",
+        "date": "2026-12-28",
+        "description": "Fatura fechada",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 123456,
+        "date": "2026-12-28",
+        "description": "Fatura fechada",
+        "category": "Alimentação"
+      },
+      "elapsedMs": 4722,
+      "perf": {
+        "loadMs": 3424.86,
+        "promptEvalMs": 3387.8,
+        "promptTokens": 487,
+        "evalMs": 771.82,
+        "evalTokens": 43,
+        "totalMs": 4265.81
+      },
+      "metrics": {
+        "id": "case-053",
+        "expectedKind": "IGNORE",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": false,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": true
+      }
+    },
+    {
+      "id": "case-057",
+      "expected": {
+        "kind": "IGNORE",
+        "amountCents": null,
+        "date": null,
+        "description": null,
+        "category": null
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"120,00\",\"date\":\"2026-12-26\",\"description\":\"Pix agendado de R$ 120,00 para 26/12.\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "120,00",
+        "date": "2026-12-26",
+        "description": "Pix agendado de R$ 120,00 para 26/12.",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 12000,
+        "date": "2026-12-26",
+        "description": "Pix agendado de R$ 120,00 para 26/12.",
+        "category": "Alimentação"
+      },
+      "elapsedMs": 5090,
+      "perf": {
+        "loadMs": 3386.5,
+        "promptEvalMs": 3349.7,
+        "promptTokens": 481,
+        "evalMs": 1017.41,
+        "evalTokens": 59,
+        "totalMs": 4623.01
+      },
+      "metrics": {
+        "id": "case-057",
+        "expectedKind": "IGNORE",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": false,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": true
+      }
+    },
+    {
+      "id": "case-067",
+      "expected": {
+        "kind": "IGNORE",
+        "amountCents": null,
+        "date": null,
+        "description": null,
+        "category": null
+      },
+      "raw": "{\"kind\":\"IGNORE\",\"amount\":\"89,90\",\"date\":\"2026-12-23\",\"description\":\"Compra recusada por saldo insuficiente.\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "IGNORE",
+        "amount": "89,90",
+        "date": "2026-12-23",
+        "description": "Compra recusada por saldo insuficiente.",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "IGNORE",
+        "amountCents": null,
+        "date": null,
+        "description": null,
+        "category": null
+      },
+      "elapsedMs": 4720,
+      "perf": {
+        "loadMs": 3366.26,
+        "promptEvalMs": 3330.11,
+        "promptTokens": 479,
+        "evalMs": 732.47,
+        "evalTokens": 42,
+        "totalMs": 4262.56
+      },
+      "metrics": {
+        "id": "case-067",
+        "expectedKind": "IGNORE",
+        "predKind": "IGNORE",
+        "validJson": true,
+        "kind": true,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": true
+      }
+    },
+    {
+      "id": "case-068",
+      "expected": {
+        "kind": "IGNORE",
+        "amountCents": null,
+        "date": null,
+        "description": null,
+        "category": null
+      },
+      "raw": "{\"kind\":\"EXPENSE\",\"amount\":\"50,00\",\"date\":\"2026-12-23\",\"description\":\"Pagamento pendente de R$ 50,00 em Mercado Pago.\",\"category\":\"Alimentação\"}",
+      "json": {
+        "kind": "EXPENSE",
+        "amount": "50,00",
+        "date": "2026-12-23",
+        "description": "Pagamento pendente de R$ 50,00 em Mercado Pago.",
+        "category": "Alimentação"
+      },
+      "parsed": {
+        "kind": "EXPENSE",
+        "amountCents": 5000,
+        "date": "2026-12-23",
+        "description": "Pagamento pendente de R$ 50,00 em Mercado Pago.",
+        "category": "Alimentação"
+      },
+      "elapsedMs": 4955,
+      "perf": {
+        "loadMs": 3370.64,
+        "promptEvalMs": 3334.62,
+        "promptTokens": 477,
+        "evalMs": 910.85,
+        "evalTokens": 53,
+        "totalMs": 4501.52
+      },
+      "metrics": {
+        "id": "case-068",
+        "expectedKind": "IGNORE",
+        "predKind": "EXPENSE",
+        "validJson": true,
+        "kind": false,
+        "amount": true,
+        "date": true,
+        "description": true,
+        "category": true
+      }
+    }
+  ]
+}

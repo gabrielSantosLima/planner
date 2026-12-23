@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planner — V1 — Nubank Mobile</title>
+<style>
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.theme-light {
+  --bg: #FBFCFD; --surface: #FFFFFF; --surface2: #F3F1FB; --surface3: #EDECFB;
+  --text: #28253B; --text2: #554E7B; --text3: #70707D; --border: #E3E0F0;
+  --primary: #5B21B6; --primary2: #7C3AED; --primaryPressed: #4C1D95;
+  --primarySoft: #C4B5FD; --primaryTint: #EDECFB; --onPrimary: #FFFFFF;
+  --positive: #2F8F4E; --negative: #D4332B; --warning: #B5781E; --info: #3F6EEB;
+  --heroGradient: linear-gradient(135deg, #5B21B6 0%, #7C3AED 100%);
+  --radiusBtn: 16px; --radiusCard: 16px; --radiusInput: 12px; --radiusChip: 999px;
+  --shadowCard: 0 2px 10px rgba(26,21,35,.05); --shadowHero: none;
+  --headingWeight: 700; --balanceWeight: 700;
+}
+.theme-dark {
+  --bg: #0A0A0F; --surface: #16161F; --surface2: #1E1E2A; --surface3: #28283A;
+  --text: #FFFFFF; --text2: #9A9AAA; --text3: #6A6A7E; --border: #2A2A38;
+  --primary: #7C3AED; --primary2: #9C6BFF; --primaryPressed: #5B21B6;
+  --primarySoft: #C4B5FD; --primaryTint: #1C1B33; --onPrimary: #FFFFFF;
+  --positive: #1FD17B; --negative: #FF5A6A; --warning: #FFB23F; --info: #3F9BFF;
+  --heroGradient: linear-gradient(115deg, #5B21B6 0%, #9C6BFF 100%);
+  --radiusBtn: 16px; --radiusCard: 20px; --radiusInput: 12px; --radiusChip: 999px;
+  --shadowCard: 0 8px 24px rgba(0,0,0,.5); --shadowHero: 0 8px 28px rgba(124,58,237,.30);
+  --headingWeight: 700; --balanceWeight: 700;
+}
+::selection { background: var(--primary); color: #fff; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 72px; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+.brand-inline { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: -.02em; }
+.brand-inline .planner-logo { color: var(--primary); }
+.candidate-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--primaryTint); color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text2); }
+.topbar nav a { color: var(--text2); }
+.topbar nav a:hover { color: var(--primary); }
+.hero { padding: 10px 0 26px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+.eyebrow { margin: 0 0 8px; color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -.03em; font-weight: var(--headingWeight); }
+.lede { margin: 0; max-width: 78ch; color: var(--text2); font-size: 1rem; }
+.source-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.source-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; color: var(--text2); background: var(--surface); }
+.source-chip a { color: inherit; }
+.section { margin: 0 0 34px; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.section-head h2 { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; font-weight: var(--headingWeight); }
+.section-head p { margin: 0; color: var(--text2); font-size: .85rem; }
+.grid-3 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.grid-2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.panel, .spec-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radiusCard);
+  padding: 18px;
+  box-shadow: var(--shadowCard);
+}
+.panel h3, .spec-card h3 { margin: 0 0 8px; font-size: .95rem; font-weight: 700; letter-spacing: -.01em; }
+.panel p, .panel li, .spec-card li { color: var(--text2); font-size: .88rem; }
+.panel ul, .spec-card ul { margin: 6px 0 0; padding-left: 18px; }
+.panel li + li, .spec-card li + li { margin-top: 4px; }
+.note { color: var(--text2); font-size: .82rem; margin: 8px 0 0; }
+.swatches { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+.swatch { overflow: hidden; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+.swatch .chip-color { height: 54px; }
+.swatch .meta { padding: 8px 10px 9px; font-size: 12px; }
+.swatch .meta strong { display: block; font-size: 12px; }
+.swatch .meta span { color: var(--text2); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 11px; }
+.type-list { display: grid; gap: 8px; }
+.type-row { display: grid; grid-template-columns: minmax(110px, 150px) 1fr; gap: 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.type-row:last-child { border-bottom: 0; }
+.type-meta { color: var(--text2); font-size: 11.5px; line-height: 1.35; }
+.type-meta strong { display: block; color: var(--text); font-size: 12px; }
+.type-sample { font-weight: var(--headingWeight); letter-spacing: -.02em; }
+.radius-row, .space-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.radius-item, .space-item { display: grid; gap: 6px; justify-items: center; color: var(--text2); font-size: 11px; }
+.radius-box { width: 58px; height: 46px; background: var(--primaryTint); border: 1.5px solid var(--primary); }
+.space-bar { width: 16px; background: var(--primary); border-radius: 3px; display: block; margin: 0 auto; }
+/* Shared component specimens */
+.specimen-surface { background: var(--bg); border: 1px dashed var(--border); border-radius: var(--radiusCard); padding: 18px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: var(--radiusBtn); border: 1px solid transparent; font: inherit; font-size: 14px; font-weight: 700; cursor: default; }
+.btn-primary { background: var(--primary); color: var(--onPrimary); box-shadow: var(--shadowHero); }
+.v3 .btn-primary { background: var(--heroGradient); color: #fff; }
+.btn-secondary { background: var(--surface); color: var(--primary); border-color: var(--border); }
+.v1 .btn-secondary { background: transparent; border-color: var(--primarySoft); color: var(--primary); }
+.v2 .btn-secondary { background: var(--surface2); border-color: transparent; color: var(--text); }
+.v4 .btn-secondary { background: var(--primaryTint); border-color: transparent; color: var(--text); }
+.btn-ghost { background: transparent; color: var(--text2); }
+.btn-icon { width: 46px; padding: 0; border-radius: 50%; background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.field-row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); margin-bottom: 16px; }
+.field { display: grid; gap: 5px; }
+.field label { font-size: 12px; color: var(--text2); font-weight: 600; }
+.input { height: 46px; border-radius: var(--radiusInput); border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; font-size: 14px; color: var(--text); }
+.input .muted { color: var(--text3); }
+.input.amount { font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+.input.search { border-radius: 999px; color: var(--text3); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: var(--radiusChip); background: var(--surface); border: 1px solid var(--border); font-size: 12px; color: var(--text2); }
+.chip.active { background: var(--primary); color: var(--onPrimary); border-color: transparent; }
+.v3 .chip.active { background: var(--heroGradient); }
+.list { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radiusCard); overflow: hidden; box-shadow: var(--shadowCard); }
+.tx-row, .bill-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.tx-row:last-child, .bill-row:last-child { border-bottom: 0; }
+.tx-icon, .bill-icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface2); color: var(--primary); flex: 0 0 auto; }
+.tx-main, .bill-main { flex: 1; min-width: 0; }
+.tx-title, .bill-title { font-size: 14px; font-weight: 650; }
+.tx-sub, .bill-sub { font-size: 12px; color: var(--text2); margin-top: 1px; }
+.amount { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.amount.income { color: var(--positive); }
+.amount.expense { color: var(--text); }
+.v3 .amount.expense { color: var(--text); }
+.amount.negative { color: var(--negative); }
+.status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.status.pending { background: color-mix(in srgb, var(--warning) 14%, var(--surface)); color: var(--warning); }
+.status.overdue { background: color-mix(in srgb, var(--negative) 14%, transparent); color: var(--negative); }
+.status.ok { background: color-mix(in srgb, var(--positive) 14%, transparent); color: var(--positive); }
+.info-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+.draft { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radiusCard); padding: 14px; box-shadow: var(--shadowCard); }
+.draft-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--text2); margin-bottom: 8px; }
+.draft-top strong { color: var(--primary); }
+.draft p { margin: 0 0 10px; font-size: 13.5px; color: var(--text); }
+.draft-fields { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.draft-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.draft-actions .btn { min-height: 36px; padding: 0 13px; font-size: 12px; }
+.banner { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--radiusCard); background: color-mix(in srgb, var(--warning) 13%, var(--surface)); border: 1px solid color-mix(in srgb, var(--warning) 30%, var(--border)); color: var(--text); font-size: 13px; }
+.banner .ico { color: var(--warning); flex: 0 0 auto; }
+.sim { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radiusCard); padding: 16px; box-shadow: var(--shadowCard); }
+.sim-grid { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; margin-bottom: 12px; }
+.sim-result { border-radius: calc(var(--radiusCard) - 4px); padding: 12px 14px; background: color-mix(in srgb, var(--positive) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--positive) 28%, var(--border)); }
+.sim-result strong { display: block; color: var(--positive); font-size: 14px; }
+.sim-result span { display: block; color: var(--text2); font-size: 12px; margin-top: 2px; }
+.v3 .draft, .v3 .sim { box-shadow: var(--shadowCard); }
+.v4 .panel, .v4 .spec-card, .v4 .list, .v4 .draft, .v4 .sim { box-shadow: none; }
+/* Phone frames */
+.phones { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); align-items: start; }
+.phone-col { display: grid; gap: 10px; justify-items: center; }
+.phone-label { font-size: 12px; color: var(--text2); display: inline-flex; align-items: center; gap: 6px; }
+.phone-label .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+.phone-frame { width: min(360px, 100%); border-radius: 36px; padding: 10px; background: #111117; box-shadow: 0 18px 50px rgba(0,0,0,.22), inset 0 0 0 1px rgba(255,255,255,.08); }
+.phone-screen { border-radius: 27px; overflow: hidden; background: var(--bg); color: var(--text); min-height: 760px; position: relative; padding-bottom: 0; }
+.statusbar { display: flex; justify-content: space-between; align-items: center; padding: 11px 18px 5px; font-size: 11px; font-weight: 700; color: var(--text); }
+.statusbar .sicons { display: flex; gap: 5px; align-items: center; }
+.statusbar .sicons i { display: inline-block; width: 14px; height: 9px; border: 1.5px solid currentColor; border-radius: 3px; position: relative; }
+.statusbar .sicons i::after { content: ""; position: absolute; inset: 2px; background: currentColor; border-radius: 1px; }
+.phone-screen h4, .phone-screen p { margin: 0; }
+.px { padding-left: 18px; padding-right: 18px; }
+.phone-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 18px 10px; }
+.phone-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: -.02em; font-size: 14px; }
+.phone-brand .planner-logo { color: var(--primary); }
+.phone-icons { display: flex; gap: 10px; align-items: center; color: var(--text2); }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--surface2); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--primary); border: 1px solid var(--border); }
+.phone-nav { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--border); background: var(--surface); padding: 7px 6px 9px; margin-top: 14px; }
+.phone-nav .nav-item { display: grid; justify-items: center; gap: 3px; font-size: 9.5px; font-weight: 600; color: var(--text3); }
+.phone-nav .nav-item.active { color: var(--primary); }
+.phone-nav .nav-dot { width: 26px; height: 4px; border-radius: 99px; background: transparent; margin-top: -6px; }
+.phone-nav .nav-item.active .nav-dot { background: var(--primary); }
+.v3 .phone-nav .nav-item.active .nav-dot { background: var(--heroGradient); }
+.phone-section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 0 8px; }
+.phone-section-title strong { font-size: 14px; letter-spacing: -.01em; }
+.phone-section-title span { font-size: 11px; color: var(--primary); font-weight: 600; }
+.quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 4px; }
+.quick-action { display: grid; justify-items: center; gap: 5px; font-size: 10px; color: var(--text2); text-align: center; }
+.quick-action .qa-circle { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--surface2); color: var(--primary); }
+.v3 .quick-action.primary .qa-circle, .v2 .quick-action.primary .qa-circle { background: var(--primary); color: var(--onPrimary); }
+.v3 .quick-action.primary .qa-circle { background: var(--heroGradient); color: #fff; box-shadow: var(--shadowHero); }
+.v2 .quick-action .qa-circle { background: var(--surface2); color: var(--text); }
+.v2 .quick-action.primary .qa-circle { background: var(--primary); color: #fff; }
+.v4 .quick-action .qa-circle { background: var(--surface3); color: var(--primary); }
+/* Nubank phone */
+.phone-nubank .nu-hero { background: var(--heroGradient); color: #fff; padding: 4px 18px 52px; }
+.phone-nubank .phone-brand, .phone-nubank .phone-icons { color: #fff; }
+.phone-nubank .phone-brand .planner-logo { color: #fff; }
+.phone-nubank .avatar { background: rgba(255,255,255,.18); color: #fff; border-color: rgba(255,255,255,.25); }
+.phone-nubank .nu-greet { margin-top: 16px; display: grid; gap: 1px; }
+.phone-nubank .nu-greet small { font-size: 12px; opacity: .82; }
+.phone-nubank .nu-greet strong { font-size: 22px; letter-spacing: -.02em; }
+.phone-nubank .nu-body { padding: 0 18px; margin-top: -38px; }
+.nu-balance-card { background: #1F1729; color: #F3EEF8; border: 1px solid #362B47; border-radius: 18px; padding: 15px 16px; box-shadow: 0 10px 24px rgba(0,0,0,.16); }
+.nu-balance-head { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #B6A8C8; }
+.nu-balance-head .ico { color: #C4B5FD; }
+.nu-balance-head .eye { margin-left: auto; }
+.nu-balance-value { margin-top: 10px; font-size: 26px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.nu-balance-sub { font-size: 11px; color: #B6A8C8; margin-top: 1px; }
+.phone-nubank .quick-actions { margin-top: 14px; }
+.phone-nubank .nu-bill { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+.phone-nubank .nu-bill .bill-icon { width: 34px; height: 34px; }
+.phone-nubank .nu-bill .tx-title, .phone-nubank .nu-bill .bill-title { font-size: 12.5px; }
+.phone-nubank .nu-bill .bill-sub { font-size: 10.5px; }
+.phone-nubank .nu-bill .amount { font-size: 12.5px; }
+.phone-nubank .nu-bars { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: grid; gap: 8px; }
+.nu-bar-row { display: grid; grid-template-columns: 76px 1fr 46px; gap: 8px; align-items: center; font-size: 10px; color: var(--text2); }
+.nu-bar-track { height: 7px; border-radius: 99px; background: var(--surface2); overflow: hidden; }
+.nu-bar-fill { height: 100%; border-radius: 99px; background: var(--primary); }
+.nu-bar-row strong { text-align: right; color: var(--text); font-size: 10px; font-variant-numeric: tabular-nums; }
+.phone-nubank .nu-tx { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.phone-nubank .nu-tx:last-child { border-bottom: 0; }
+.phone-nubank .nu-tx .tx-icon { width: 32px; height: 32px; }
+.phone-nubank .nu-tx .tx-title { font-size: 12px; }
+.phone-nubank .nu-tx .tx-sub { font-size: 10px; }
+.phone-nubank .nu-tx .amount { font-size: 12px; }
+.phone-nubank .phone-nav { border-top-color: var(--border); }
+/* Inter phone */
+.phone-inter .phone-head { border-bottom: 0; padding-top: 8px; }
+.phone-inter .i-greet { padding: 0 18px 12px; }
+.phone-inter .i-greet small { display: block; font-size: 11px; color: var(--text2); }
+.phone-inter .i-greet strong { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.i-balance { margin: 0 18px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadowCard); }
+.i-balance-label { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text2); }
+.i-balance-value { font-size: 34px; font-weight: var(--balanceWeight); letter-spacing: -.03em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.i-balance-sub { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.phone-inter .quick-actions { padding: 0 18px; }
+.i-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 18px; margin-top: 4px; }
+.i-tile { background: var(--surface2); border-radius: 12px; padding: 11px 12px; }
+.i-tile small { display: flex; align-items: center; gap: 5px; color: var(--text2); font-size: 10px; }
+.i-tile strong { display: block; font-size: 14px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.i-tile.income strong { color: var(--positive); }
+.phone-inter .phone-section-title { padding: 0 18px; }
+.phone-inter .i-list { margin: 0 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadowCard); overflow: hidden; }
+.phone-inter .bill-row { padding: 10px 12px; }
+.phone-inter .bill-icon { width: 34px; height: 34px; }
+.phone-inter .bill-title { font-size: 12.5px; }
+.phone-inter .bill-sub { font-size: 10.5px; }
+.phone-inter .amount { font-size: 12.5px; }
+.phone-inter .chips-scroll { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px; overflow: visible; }
+.phone-inter .chips-scroll .chip { padding: 6px 10px; font-size: 10.5px; white-space: nowrap; }
+.phone-inter .i-tx { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.phone-inter .i-tx:last-child { border-bottom: 0; }
+.phone-inter .i-tx .tx-icon { width: 32px; height: 32px; }
+.phone-inter .i-tx .tx-title { font-size: 12px; }
+.phone-inter .i-tx .tx-sub { font-size: 10px; }
+.phone-inter .i-tx .amount { font-size: 12px; }
+.phone-inter .phone-nav { box-shadow: 0 -2px 8px rgba(0,0,0,.04); }
+/* Revolut phone */
+.phone-revolut .phone-head { padding-top: 6px; }
+.phone-revolut .r-top { display: flex; align-items: center; gap: 10px; }
+.phone-revolut .r-top .avatar { background: var(--surface2); color: var(--text); }
+.phone-revolut .r-greet { flex: 1; }
+.phone-revolut .r-greet strong { display: block; font-size: 13px; }
+.phone-revolut .r-greet span { font-size: 10px; color: var(--text2); }
+.phone-revolut .r-balance { padding: 12px 18px 0; }
+.r-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; color: var(--text2); text-transform: uppercase; }
+.r-balance-value { font-size: 38px; font-weight: 700; letter-spacing: -.04em; line-height: 1.08; margin-top: 5px; font-variant-numeric: tabular-nums; }
+.r-balance-sub { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 10.5px; color: var(--text2); }
+.r-balance-sub b { color: var(--positive); font-weight: 700; }
+.phone-revolut .quick-actions { padding: 0 18px; }
+.r-donut-card { margin: 14px 18px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 14px; box-shadow: var(--shadowCard); }
+.r-donut-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text2); margin-bottom: 8px; }
+.r-donut-head strong { color: var(--text); font-size: 13px; }
+.r-donut-wrap { display: flex; align-items: center; gap: 14px; }
+.r-donut { width: 94px; height: 94px; flex: 0 0 auto; }
+.r-donut-center { font-size: 4.2px; font-weight: 700; text-anchor: middle; fill: var(--text); }
+.r-donut-center-sub { font-size: 2.5px; text-anchor: middle; fill: var(--text2); }
+.r-legend { display: grid; gap: 5px; flex: 1; }
+.r-legend-row { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--text2); }
+.r-legend-row .rdot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+.r-legend-row b { margin-left: auto; color: var(--text); font-size: 10px; font-variant-numeric: tabular-nums; }
+.phone-revolut .phone-section-title { padding: 0 18px; }
+.phone-revolut .r-bills { margin: 0 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.phone-revolut .bill-row { padding: 9px 11px; }
+.phone-revolut .bill-icon { width: 32px; height: 32px; }
+.phone-revolut .bill-title { font-size: 12px; }
+.phone-revolut .bill-sub { font-size: 10px; }
+.phone-revolut .amount { font-size: 12px; }
+.phone-revolut .r-tx { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.phone-revolut .r-tx:last-child { border-bottom: 0; }
+.phone-revolut .r-tx .tx-icon { width: 32px; height: 32px; }
+.phone-revolut .r-tx .tx-title { font-size: 12px; }
+.phone-revolut .r-tx .tx-sub { font-size: 10px; }
+.phone-revolut .r-tx .amount { font-size: 12px; }
+.phone-revolut .r-tx .amount.income { color: var(--positive); }
+.phone-revolut .r-tx .amount.expense { color: var(--text); }
+.phone-revolut .phone-nav { background: color-mix(in srgb, var(--surface) 92%, transparent); }
+/* Mercury phone */
+.phone-mercury .phone-head { padding-top: 8px; }
+.m-greet { padding: 2px 18px 10px; }
+.m-greet small { display: block; font-size: 10.5px; color: var(--text2); letter-spacing: .02em; }
+.m-greet strong { font-size: 19px; font-weight: 500; letter-spacing: -.01em; }
+.m-balance { margin: 0 18px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; color: var(--text); }
+.theme-light .m-balance { background: #171721; color: #EDEDF3; border-color: transparent; }
+.theme-light .m-balance .m-label, .theme-light .m-balance .m-sub { color: #C3C3CC; }
+.theme-dark .m-balance { background: var(--surface); }
+.m-label { font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--text2); }
+.m-value { font-size: 33px; font-weight: 500; letter-spacing: -.03em; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.m-sub { font-size: 10.5px; color: var(--text2); margin-top: 3px; }
+.phone-mercury .quick-actions { padding: 0 18px; }
+.m-summary { margin: 14px 18px 0; background: var(--surface3); border-radius: 12px; padding: 14px; }
+.m-summary h5 { margin: 0 0 10px; font-size: 10px; font-weight: 600; letter-spacing: .12em; color: var(--text2); text-transform: uppercase; }
+.m-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.m-summary-grid small { display: block; font-size: 10px; color: var(--text2); }
+.m-summary-grid strong { display: block; font-size: 16px; font-weight: 500; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.m-summary-grid .income strong { color: var(--positive); }
+.phone-mercury .phone-section-title { padding: 0 18px; }
+.phone-mercury .m-list { margin: 0 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.phone-mercury .bill-row { padding: 9px 11px; }
+.phone-mercury .bill-icon { width: 32px; height: 32px; }
+.phone-mercury .bill-title { font-size: 12px; font-weight: 500; }
+.phone-mercury .bill-sub { font-size: 10px; }
+.phone-mercury .amount { font-size: 12px; font-weight: 500; }
+.phone-mercury .m-tx { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.phone-mercury .m-tx:last-child { border-bottom: 0; }
+.phone-mercury .m-tx .tx-icon { width: 32px; height: 32px; }
+.phone-mercury .m-tx .tx-title { font-size: 12px; font-weight: 500; }
+.phone-mercury .m-tx .tx-sub { font-size: 10px; }
+.phone-mercury .m-tx .amount { font-size: 12px; }
+.phone-mercury .phone-nav { background: var(--surface); }
+/* Footer */
+.footer-note { border-top: 1px solid var(--border); margin-top: 34px; padding-top: 16px; color: var(--text2); font-size: .8rem; }
+.footer-note a { color: var(--primary); }
+@media (max-width: 640px) {
+  .wrap { padding: 18px 14px 50px; }
+  .panel, .spec-card { padding: 14px; }
+  .specimen-surface { padding: 12px; }
+}
+
+.theme-light {
+  --bg: #F4F2F7;
+  --surface: #FFFFFF;
+  --surface2: #ECE8F2;
+  --surface3: #E3DCEE;
+  --text: #1A1523;
+  --text2: #6B6178;
+  --text3: #6F6680;
+  --border: #E6E1EE;
+  --primary: #5B21B6;
+  --primary2: #7C3AED;
+  --primaryPressed: #4C1D95;
+  --primarySoft: #C4B5FD;
+  --primaryTint: #EDE4FA;
+  --onPrimary: #FFFFFF;
+  --positive: #0E7A4A;
+  --negative: #C62839;
+  --warning: #8F5308;
+  --info: #2C63C7;
+  --heroGradient: linear-gradient(135deg, #5B21B6 0%, #7C3AED 55%, #4C1D95 100%);
+  --radiusBtn: 999px;
+  --radiusCard: 20px;
+  --radiusInput: 14px;
+  --radiusChip: 999px;
+  --shadowCard: 0 2px 10px rgba(26,21,35,.05);
+  --shadowHero: 0 10px 24px rgba(91,33,182,.22);
+  --headingWeight: 800;
+  --balanceWeight: 800;
+}
+.theme-dark {
+  --bg: #15101C;
+  --surface: #1F1729;
+  --surface2: #2A2038;
+  --surface3: #362B47;
+  --text: #F3EEF8;
+  --text2: #B6A8C8;
+  --text3: #8A8196;
+  --border: #362B47;
+  --primary: #C4B5FD;
+  --primary2: #A78BFA;
+  --primaryPressed: #7C3AED;
+  --primarySoft: #7C3AED;
+  --primaryTint: #2A1E45;
+  --onPrimary: #15101C;
+  --positive: #2ED47A;
+  --negative: #FF5C6C;
+  --warning: #FFB347;
+  --info: #5A95F0;
+  --heroGradient: linear-gradient(135deg, #3B0F78 0%, #5B21B6 55%, #2E1065 100%);
+  --radiusBtn: 999px;
+  --radiusCard: 20px;
+  --radiusInput: 14px;
+  --radiusChip: 999px;
+  --shadowCard: none;
+  --shadowHero: 0 10px 24px rgba(0,0,0,.35);
+  --headingWeight: 800;
+  --balanceWeight: 800;
+}
+
+.v1 .phone-nav .nav-item.active { color: var(--primary); } .v1 .input.search { background: var(--surface2); border-color: transparent; }
+</style>
+</head>
+<body class="v1 theme-light">
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-inline"><svg class="planner-logo" width="28" height="28" viewBox="0 0 64 64" aria-label="Planner" fill="currentColor"><g transform="scale(0.0744186047) translate(-70 -70)"><path d="M552 154Q565 154 584 157Q603 161 614 165Q624 169 635 174Q646 180 658 188Q671 195 679 202Q688 208 689 210Q690 212 693 214Q695 215 699 219Q702 223 704 224Q707 225 714 232Q721 240 723 242Q724 245 729 249Q733 253 734 255Q736 258 738 260Q741 262 742 264Q743 267 750 274Q757 281 770 301Q784 320 799 347Q815 374 825 394Q835 415 844 436Q852 457 860 485Q869 514 873 541Q878 568 878 588Q878 608 875 623Q873 637 868 651Q864 664 859 673Q854 682 847 692Q840 702 833 708Q826 715 818 720Q810 725 800 730Q791 735 780 738Q770 741 755 744Q741 746 724 746Q707 746 676 741Q645 736 619 729Q593 722 565 712Q536 702 486 684Q437 665 407 655Q377 645 359 641Q340 636 326 634Q313 632 300 631Q288 630 278 632Q268 634 264 636Q260 638 259 640Q258 642 255 650Q253 658 253 669Q253 681 254 687Q255 693 257 700Q259 707 263 715L267 722L271 722Q275 721 278 717L282 712L278 695Q273 678 274 669Q274 659 276 656Q279 653 283 652Q288 651 299 652Q310 652 332 657Q355 661 370 666L385 671L387 674Q388 677 388 679Q387 681 376 712Q365 743 358 758Q350 773 341 788Q332 802 322 813Q311 824 298 832Q284 840 274 843Q263 846 251 847Q240 848 227 845Q214 842 203 836Q191 829 188 826Q184 822 181 820Q178 819 169 808Q160 797 156 790Q152 784 148 774Q143 765 138 752Q134 740 129 714Q124 689 124 664Q125 639 129 623Q132 606 139 592Q146 577 153 566Q160 556 162 555Q164 553 167 549Q171 544 173 543Q176 542 182 536Q189 530 200 524Q211 518 225 513Q240 507 262 504Q283 501 301 502Q319 503 337 505Q354 508 377 513Q399 518 423 525Q447 532 514 557Q580 581 616 593Q652 605 668 609Q683 612 698 615Q712 617 725 617Q737 616 740 615Q742 615 745 611Q747 608 748 604Q749 600 749 587Q749 574 747 563Q745 552 741 536Q737 520 726 492Q715 463 703 439Q690 414 679 396Q668 379 654 360Q639 341 623 325Q607 309 598 302Q589 296 578 290Q567 285 559 284Q551 283 543 286Q535 289 527 296Q520 303 513 313Q507 322 496 342Q485 362 478 378Q471 395 460 428Q449 461 444 478Q439 495 437 500L435 504L432 505Q430 505 402 498Q374 490 345 486Q316 481 313 480Q311 478 311 476Q311 474 316 455Q321 437 334 399Q346 362 356 337Q365 313 375 293Q385 273 396 257Q406 240 415 228Q424 216 434 206Q444 197 456 188Q469 178 487 170Q505 161 522 158Q539 154 552 154Z" fill-rule="evenodd"/></g></svg> Planner <span class="candidate-pill">Design system · V1</span></div>
+    <nav>
+      <a href="index.html">← Comparar versões</a>
+      <a href="#tokens">Tokens</a>
+      <a href="#componentes">Componentes</a>
+      <a href="#app">Preview do app</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Marco 1 · Especificação baseada em design review existente</p>
+    <h1>V1 — Nubank Mobile</h1>
+    <p class="lede">Baseada no DESIGN.md do app iOS do Nubank com guia Jetpack Compose (tiles escuros, hero roxo, bottom nav sem pill, Inter como substituta da Graphik) e nos tokens públicos do site. O roxo original #820AD1 foi remapeado para o violeta da logo Planner (#5B21B6).</p>
+    <div class="source-row"><span class="source-chip"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg> <a href="https://coderef.xyz/design-md/mobile/finance/nubank" target="_blank" rel="noreferrer">Nubank — Mobile app DESIGN.md</a></span><span class="source-chip"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg> <a href="https://www.shadcn.io/design/nubank" target="_blank" rel="noreferrer">Nubank — DESIGN.md (site / tokens)</a></span></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>O que aproveitamos da spec existente</h2><p>Violeta escasso, hero em gradiente, tiles escuros e geometria pill.</p></div>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Emprestado da referência</h3>
+        <ul><li>Hero em gradiente violeta no topo da Home com saudação e avatar.</li><li>Tile de saldo escuro (aubergine) com ícone de carteira e olho para esconder valor.</li><li>Botões e chips 100% pill (999 px) como sinal universal de ação.</li><li>Cards com raio 16–20 px, sem sombras fortes; borda 1 dp no dark mode.</li><li>Bottom navigation com 5 abas e sem indicador em pill (só ícone + label na cor ativa).</li><li>Tipografia Inter, pesos 400–800, valores monetários com números tabulares.</li><li>Paleta dark em aubergine (#15101C / #1F1729), nunca preto puro.</li></ul>
+      </div>
+      <div class="panel">
+        <h3>Adaptação para o Planner</h3>
+        <ul><li>Primária: #5B21B6 (logo Planner) no lugar de #820AD1.</li><li>Ícones e rótulos do app em pt-BR; moeda BRL com tabular figures.</li><li>Novo bloco no dashboard: contas a pagar com alerta de atraso e gráfico de categorias.</li><li>Ação rápida “Simular compra” conectada ao simulador (saldo − contas 30 dias).</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tokens">
+    <div class="section-head"><h2>Tokens</h2><p>Valores exatos para implementar em Compose / Material 3</p></div>
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="panel">
+        <h3>Tema claro</h3>
+        <div class="swatches"><div class="swatch"><div class="chip-color" style="background:#F4F2F7"></div><div class="meta"><strong>bg · Canvas</strong><span>#F4F2F7</span></div></div><div class="swatch"><div class="chip-color" style="background:#FFFFFF"></div><div class="meta"><strong>surface · Cartões / tiles</strong><span>#FFFFFF</span></div></div><div class="swatch"><div class="chip-color" style="background:#ECE8F2"></div><div class="meta"><strong>surface2 · Superfície pressionada</strong><span>#ECE8F2</span></div></div><div class="swatch"><div class="chip-color" style="background:#1A1523"></div><div class="meta"><strong>text · Texto primário</strong><span>#1A1523</span></div></div><div class="swatch"><div class="chip-color" style="background:#6B6178"></div><div class="meta"><strong>text2 · Texto secundário</strong><span>#6B6178</span></div></div><div class="swatch"><div class="chip-color" style="background:#5B21B6"></div><div class="meta"><strong>primary · Ação / marca</strong><span>#5B21B6</span></div></div><div class="swatch"><div class="chip-color" style="background:#7C3AED"></div><div class="meta"><strong>primary2 · Gradiente / destaque</strong><span>#7C3AED</span></div></div><div class="swatch"><div class="chip-color" style="background:#C4B5FD"></div><div class="meta"><strong>primarySoft · Ícones e links no dark</strong><span>#C4B5FD</span></div></div><div class="swatch"><div class="chip-color" style="background:#0E7A4A"></div><div class="meta"><strong>positive · Entradas</strong><span>#0E7A4A</span></div></div><div class="swatch"><div class="chip-color" style="background:#C62839"></div><div class="meta"><strong>negative · Erros / saídas</strong><span>#C62839</span></div></div><div class="swatch"><div class="chip-color" style="background:#8F5308"></div><div class="meta"><strong>warning · Atrasos / atenção</strong><span>#8F5308</span></div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Tema escuro</h3>
+        <div class="swatches"><div class="swatch"><div class="chip-color" style="background:#15101C"></div><div class="meta"><strong>bg · Canvas</strong><span>#15101C</span></div></div><div class="swatch"><div class="chip-color" style="background:#1F1729"></div><div class="meta"><strong>surface · Cartões / tiles</strong><span>#1F1729</span></div></div><div class="swatch"><div class="chip-color" style="background:#2A2038"></div><div class="meta"><strong>surface2 · Superfície pressionada</strong><span>#2A2038</span></div></div><div class="swatch"><div class="chip-color" style="background:#F3EEF8"></div><div class="meta"><strong>text · Texto primário</strong><span>#F3EEF8</span></div></div><div class="swatch"><div class="chip-color" style="background:#B6A8C8"></div><div class="meta"><strong>text2 · Texto secundário</strong><span>#B6A8C8</span></div></div><div class="swatch"><div class="chip-color" style="background:#C4B5FD"></div><div class="meta"><strong>primary · Ação / marca</strong><span>#C4B5FD</span></div></div><div class="swatch"><div class="chip-color" style="background:#A78BFA"></div><div class="meta"><strong>primary2 · Gradiente / destaque</strong><span>#A78BFA</span></div></div><div class="swatch"><div class="chip-color" style="background:#7C3AED"></div><div class="meta"><strong>primarySoft · Ícones e links no dark</strong><span>#7C3AED</span></div></div><div class="swatch"><div class="chip-color" style="background:#2ED47A"></div><div class="meta"><strong>positive · Entradas</strong><span>#2ED47A</span></div></div><div class="swatch"><div class="chip-color" style="background:#FF5C6C"></div><div class="meta"><strong>negative · Erros / saídas</strong><span>#FF5C6C</span></div></div><div class="swatch"><div class="chip-color" style="background:#FFB347"></div><div class="meta"><strong>warning · Atrasos / atenção</strong><span>#FFB347</span></div></div></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Escala tipográfica</h3>
+        <div class="type-list"><div class="type-row"><div class="type-meta"><strong>Screen title</strong>32 / 800 · lh 1.15</div><div class="type-sample" style="font-size:23.04px;font-weight:800">Planner, Início</div></div><div class="type-row"><div class="type-meta"><strong>Balance</strong>26 / 800 · tabular · lh 1.1</div><div class="type-sample" style="font-size:18.72px;font-weight:800">R$ 4.820,50</div></div><div class="type-row"><div class="type-meta"><strong>Greeting</strong>22 / 700 · lh 1.2</div><div class="type-sample" style="font-size:15.84px;font-weight:700">Olá, Gabriel</div></div><div class="type-row"><div class="type-meta"><strong>Subsection</strong>18 / 700 · lh 1.25</div><div class="type-sample" style="font-size:12.959999999999999px;font-weight:700">Contas a pagar</div></div><div class="type-row"><div class="type-meta"><strong>Body</strong>16 / 400 · lh 1.45</div><div class="type-sample" style="font-size:11.52px;font-weight:400">Compra aprovada no mercado</div></div><div class="type-row"><div class="type-meta"><strong>Row title</strong>15 / 600 · lh 1.3</div><div class="type-sample" style="font-size:11px;font-weight:600">Energia elétrica</div></div><div class="type-row"><div class="type-meta"><strong>Meta</strong>13 / 500 · lh 1.3</div><div class="type-sample" style="font-size:11px;font-weight:500">vence 28 dez</div></div><div class="type-row"><div class="type-meta"><strong>Label</strong>12 / 500 · lh 1.2</div><div class="type-sample" style="font-size:11px;font-weight:500">SALDO ATUAL</div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Raios</h3>
+        <div class="radius-row"><div class="radius-item"><div class="radius-box" style="border-radius:12px"></div><span>sm · 12 px</span></div><div class="radius-item"><div class="radius-box" style="border-radius:20px"></div><span>md · 20 px</span></div><div class="radius-item"><div class="radius-box" style="border-radius:24px"></div><span>lg · 24 px</span></div><div class="radius-item"><div class="radius-box" style="border-radius:32px"></div><span>xl · 32 px</span></div><div class="radius-item"><div class="radius-box" style="border-radius:40px"></div><span>pill · 999 px</span></div></div>
+        <h3 style="margin-top:18px">Espaçamento</h3>
+        <div class="space-row"><div class="space-item"><span class="space-bar" style="height:12px"></span><span>4px</span></div><div class="space-item"><span class="space-bar" style="height:16px"></span><span>8px</span></div><div class="space-item"><span class="space-bar" style="height:20px"></span><span>12px</span></div><div class="space-item"><span class="space-bar" style="height:24px"></span><span>16px</span></div><div class="space-item"><span class="space-bar" style="height:32px"></span><span>24px</span></div><div class="space-item"><span class="space-bar" style="height:40px"></span><span>32px</span></div><div class="space-item"><span class="space-bar" style="height:46px"></span><span>48px</span></div></div>
+        <h3 style="margin-top:18px">Elevação e forma</h3>
+        <p>Sombra de card: <code>0 2px 10px rgba(26,21,35,.05)</code><br>Botão: <strong>999px</strong> · Card: <strong>20px</strong> · Input: <strong>14px</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="componentes">
+    <div class="section-head"><h2>Componentes do Planner</h2><p>Todos os blocos usam apenas tokens da versão</p></div>
+
+  <div class="grid-2">
+    <div class="spec-card">
+      <h3>Botões e ações</h3>
+      <div class="specimen-surface">
+        <div class="btn-row">
+          <button class="btn btn-primary"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Adicionar gasto</button>
+          <button class="btn btn-secondary">Nova renda</button>
+          <button class="btn btn-ghost">Cancelar</button>
+          <button class="btn btn-icon" aria-label="Simular"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></button>
+        </div>
+        <div class="chip-row">
+          <span class="chip active"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2A2 2 0 0 0 9.4 17H17a2 2 0 0 0 2-1.6L20.5 8H6"/></svg> Alimentação</span>
+          <span class="chip">Moradia</span>
+          <span class="chip">Transporte</span>
+          <span class="chip">Saúde</span>
+          <span class="chip">Lazer</span>
+        </div>
+        <p class="note">Raio do botão: <strong>999px</strong> · raio do chip: <strong>999px</strong> · altura mínima 46–48 px.</p>
+      </div>
+    </div>
+    <div class="spec-card">
+      <h3>Campos e formulário</h3>
+      <div class="specimen-surface">
+        <div class="field-row">
+          <div class="field"><label>Valor</label><div class="input amount"><span>R$ 0,00</span><span class="muted">BRL</span></div></div>
+          <div class="field"><label>Descrição</label><div class="input"><span>Mercado do bairro</span></div></div>
+        </div>
+        <div class="field-row" style="margin-bottom:0">
+          <div class="field"><label>Data</label><div class="input"><span>23 dez 2026</span><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div></div>
+          <div class="field"><label>Buscar lançamento</label><div class="input search"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar...</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-2" style="margin-top:16px">
+    <div class="spec-card">
+      <h3>Gastos, rendas e contas a pagar</h3>
+      <div class="list">
+        <div class="tx-row">
+          <div class="tx-icon"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2A2 2 0 0 0 9.4 17H17a2 2 0 0 0 2-1.6L20.5 8H6"/></svg></div>
+          <div class="tx-main"><div class="tx-title">Mercado do bairro</div><div class="tx-sub">Hoje · Alimentação</div></div>
+          <div class="amount expense">− R$ 142,90</div>
+        </div>
+        <div class="tx-row">
+          <div class="tx-icon"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
+          <div class="tx-main"><div class="tx-title">Salário</div><div class="tx-sub">05 dez · Renda fixa</div></div>
+          <div class="amount income">+ R$ 3.500,00</div>
+        </div>
+        <div class="bill-row">
+          <div class="bill-icon"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+          <div class="bill-main"><div class="bill-title">Energia elétrica</div><div class="bill-sub">Vence 28 dez · Moradia</div></div>
+          <span class="status pending">Pendente</span>
+          <div class="amount">R$ 184,20</div>
+        </div>
+        <div class="bill-row">
+          <div class="bill-icon"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+          <div class="bill-main"><div class="bill-title">Internet</div><div class="bill-sub">Venceu 20 dez · Moradia</div></div>
+          <span class="status overdue">Atrasada</span>
+          <div class="amount negative">R$ 99,90</div>
+        </div>
+      </div>
+    </div>
+    <div class="spec-card">
+      <h3>Notificação → rascunho com IA local</h3>
+      <div class="draft">
+        <div class="draft-top"><strong>App do banco · agora</strong><span>IA on-device</span></div>
+        <p>“Compra aprovada de R$ 76,40 em Padaria Central em 23/12 às 09:14.”</p>
+        <div class="draft-fields">
+          <span class="chip">Gasto · R$ 76,40</span>
+          <span class="chip"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2A2 2 0 0 0 9.4 17H17a2 2 0 0 0 2-1.6L20.5 8H6"/></svg> Alimentação</span>
+          <span class="chip">23 dez</span>
+        </div>
+        <div class="draft-actions">
+          <button class="btn btn-primary"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg> Confirmar</button>
+          <button class="btn btn-secondary">Editar</button>
+          <button class="btn btn-ghost">Descartar</button>
+        </div>
+      </div>
+      <div class="banner" style="margin-top:12px"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><strong>Lembrete:</strong> a conta de Energia elétrica vence em 28 dez (R$ 184,20).</span></div>
+    </div>
+  </div>
+  <div class="spec-card" style="margin-top:16px">
+    <h3>Simulador “posso comprar?”</h3>
+    <div class="sim">
+      <div class="sim-grid">
+        <div class="field"><label>Preço da compra</label><div class="input amount"><span>R$ 1.200,00</span><span class="muted">BRL</span></div></div>
+        <div class="chip-row" style="margin:0">
+          <span class="chip active">À vista</span>
+          <span class="chip">2x</span>
+          <span class="chip">3x</span>
+          <span class="chip">6x</span>
+        </div>
+      </div>
+      <div class="sim-result">
+        <strong><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg> Cabe no orçamento</strong>
+        <span>Saldo atual R$ 4.820,50 − contas dos próximos 30 dias R$ 1.284,20 = disponível R$ 3.536,30. Depois da compra: R$ 2.336,30.</span>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="section" id="app">
+    <div class="section-head"><h2>Preview do app</h2><p>Mesmos componentes aplicados ao dashboard inicial, em claro e escuro</p></div>
+    <div class="phones">
+      <div class="phone-col">
+    <div class="phone-label"><span class="dot"></span>Tema claro</div>
+    <div class="phone-frame"><div class="phone-screen theme-light phone-nubank">
+      <div class="statusbar"><span>9:41</span><span class="sicons"><span>▮▮▮</span><i></i></span></div>
+
+  <div class="nu-hero">
+    <div class="phone-head" style="padding:0">
+      <div class="phone-brand"><svg class="planner-logo" width="24" height="24" viewBox="0 0 64 64" aria-label="Planner" fill="currentColor"><g transform="scale(0.0744186047) translate(-70 -70)"><path d="M552 154Q565 154 584 157Q603 161 614 165Q624 169 635 174Q646 180 658 188Q671 195 679 202Q688 208 689 210Q690 212 693 214Q695 215 699 219Q702 223 704 224Q707 225 714 232Q721 240 723 242Q724 245 729 249Q733 253 734 255Q736 258 738 260Q741 262 742 264Q743 267 750 274Q757 281 770 301Q784 320 799 347Q815 374 825 394Q835 415 844 436Q852 457 860 485Q869 514 873 541Q878 568 878 588Q878 608 875 623Q873 637 868 651Q864 664 859 673Q854 682 847 692Q840 702 833 708Q826 715 818 720Q810 725 800 730Q791 735 780 738Q770 741 755 744Q741 746 724 746Q707 746 676 741Q645 736 619 729Q593 722 565 712Q536 702 486 684Q437 665 407 655Q377 645 359 641Q340 636 326 634Q313 632 300 631Q288 630 278 632Q268 634 264 636Q260 638 259 640Q258 642 255 650Q253 658 253 669Q253 681 254 687Q255 693 257 700Q259 707 263 715L267 722L271 722Q275 721 278 717L282 712L278 695Q273 678 274 669Q274 659 276 656Q279 653 283 652Q288 651 299 652Q310 652 332 657Q355 661 370 666L385 671L387 674Q388 677 388 679Q387 681 376 712Q365 743 358 758Q350 773 341 788Q332 802 322 813Q311 824 298 832Q284 840 274 843Q263 846 251 847Q240 848 227 845Q214 842 203 836Q191 829 188 826Q184 822 181 820Q178 819 169 808Q160 797 156 790Q152 784 148 774Q143 765 138 752Q134 740 129 714Q124 689 124 664Q125 639 129 623Q132 606 139 592Q146 577 153 566Q160 556 162 555Q164 553 167 549Q171 544 173 543Q176 542 182 536Q189 530 200 524Q211 518 225 513Q240 507 262 504Q283 501 301 502Q319 503 337 505Q354 508 377 513Q399 518 423 525Q447 532 514 557Q580 581 616 593Q652 605 668 609Q683 612 698 615Q712 617 725 617Q737 616 740 615Q742 615 745 611Q747 608 748 604Q749 600 749 587Q749 574 747 563Q745 552 741 536Q737 520 726 492Q715 463 703 439Q690 414 679 396Q668 379 654 360Q639 341 623 325Q607 309 598 302Q589 296 578 290Q567 285 559 284Q551 283 543 286Q535 289 527 296Q520 303 513 313Q507 322 496 342Q485 362 478 378Q471 395 460 428Q449 461 444 478Q439 495 437 500L435 504L432 505Q430 505 402 498Q374 490 345 486Q316 481 313 480Q311 478 311 476Q311 474 316 455Q321 437 334 399Q346 362 356 337Q365 313 375 293Q385 273 396 257Q406 240 415 228Q424 216 434 206Q444 197 456 188Q469 178 487 170Q505 161 522 158Q539 154 552 154Z" fill-rule="evenodd"/></g></svg> Planner</div>
+      <div class="phone-icons"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8Z"/><path d="M10 21h4"/></svg><div class="avatar">G</div></div>
+    </div>
+    <div class="nu-greet"><small>Olá,</small><strong>Gabriel</strong></div>
+  </div>
+  <div class="nu-body">
+    <div class="nu-balance-card">
+      <div class="nu-balance-head"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a2 2 0 0 1 2 2v12H5.5A2.5 2.5 0 0 1 3 16.5v-9Z"/><path d="M3 8h17"/><circle cx="16.5" cy="13.5" r="1"/></svg><span>Conta</span><span class="eye"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
+      <div class="nu-balance-value">R$ 4.820,50</div>
+      <div class="nu-balance-sub">Saldo atual</div>
+    </div>
+    <div class="quick-actions"><div class="quick-action primary"><div class="qa-circle"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><span>Gasto</span></div><div class="quick-action"><div class="qa-circle"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div><span>Renda</span></div><div class="quick-action"><div class="qa-circle"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><span>Contas</span></div><div class="quick-action"><div class="qa-circle"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><span>Simular</span></div></div>
+    <div class="phone-section-title"><strong>Contas a pagar</strong><span>ver todas</span></div>
+    <div class="nu-bill"><div class="bill-icon"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><div class="bill-main"><div class="bill-title">Energia elétrica</div><div class="bill-sub">Vence 28 dez</div></div><div class="amount">R$ 184,20</div></div>
+    <div class="nu-bill"><div class="bill-icon" style="color:var(--negative)"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><div class="bill-main"><div class="bill-title">Internet</div><div class="bill-sub">Atrasada · 20 dez</div></div><div class="amount negative">R$ 99,90</div></div>
+    <div class="phone-section-title"><strong>Gastos do mês</strong><span>R$ 2.140,90</span></div>
+    <div class="nu-bars">
+      <div class="nu-bar-row"><span>Moradia</span><div class="nu-bar-track"><div class="nu-bar-fill" style="width:82%"></div></div><strong>R$ 980</strong></div>
+      <div class="nu-bar-row"><span>Alimentação</span><div class="nu-bar-track"><div class="nu-bar-fill" style="width:54%"></div></div><strong>R$ 642</strong></div>
+      <div class="nu-bar-row"><span>Transporte</span><div class="nu-bar-track"><div class="nu-bar-fill" style="width:31%"></div></div><strong>R$ 318</strong></div>
+      <div class="nu-bar-row"><span>Lazer</span><div class="nu-bar-track"><div class="nu-bar-fill" style="width:16%"></div></div><strong>R$ 200</strong></div>
+    </div>
+    <div class="phone-section-title"><strong>Atividade</strong><span>ver extrato</span></div>
+    <div class="nu-tx"><div class="tx-icon"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2A2 2 0 0 0 9.4 17H17a2 2 0 0 0 2-1.6L20.5 8H6"/></svg></div><div class="tx-main"><div class="tx-title">Mercado do bairro</div><div class="tx-sub">Hoje · Alimentação</div></div><div class="amount expense">− R$ 142,90</div></div>
+    <div class="nu-tx"><div class="tx-icon"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div><div class="tx-main"><div class="tx-title">Salário</div><div class="tx-sub">05 dez · Renda fixa</div></div><div class="amount income">+ R$ 3.500,00</div></div>
+  </div>
+  <nav class="phone-nav"><div class="nav-item active"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Início</span><span class="nav-dot"></span></div><div class="nav-item"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Extratos</span><span class="nav-dot"></span></div><div class="nav-item"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Contas</span><span class="nav-dot"></span></div><div class="nav-item"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Planejar</span><span class="nav-dot"></span></div><div class="nav-item"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Perfil</span><span class="nav-dot"></span></div></nav>
+    </div></div>
+  </div>
+      <div class="phone-col">
+    <div class="phone-label"><span class="dot"></span>Tema escuro</div>
+    <div class="phone-frame"><div class="phone-screen theme-dark phone-nubank">
+      <div class="statusbar"><span>9:41</span><span class="sicons"><span>▮▮▮</span><i></i></span></div>
+
+  <div class="nu-hero">
+    <div class="phone-head" style="padding:0">
+      <div class="phone-brand"><svg class="planner-logo" width="24" height="24" viewBox="0 0 64 64" aria-label="Planner" fill="currentColor"><g transform="scale(0.0744186047) translate(-70 -70)"><path d="M552 154Q565 154 584 157Q603 161 614 165Q624 169 635 174Q646 180 658 188Q671 195 679 202Q688 208 689 210Q690 212 693 214Q695 215 699 219Q702 223 704 224Q707 225 714 232Q721 240 723 242Q724 245 729 249Q733 253 734 255Q736 258 738 260Q741 262 742 264Q743 267 750 274Q757 281 770 301Q784 320 799 347Q815 374 825 394Q835 415 844 436Q852 457 860 485Q869 514 873 541Q878 568 878 588Q878 608 875 623Q873 637 868 651Q864 664 859 673Q854 682 847 692Q840 702 833 708Q826 715 818 720Q810 725 800 730Q791 735 780 738Q770 741 755 744Q741 746 724 746Q707 746 676 741Q645 736 619 729Q593 722 565 712Q536 702 486 684Q437 665 407 655Q377 645 359 641Q340 636 326 634Q313 632 300 631Q288 630 278 632Q268 634 264 636Q260 638 259 640Q258 642 255 650Q253 658 253 669Q253 681 254 687Q255 693 257 700Q259 707 263 715L267 722L271 722Q275 721 278 717L282 712L278 695Q273 678 274 669Q274 659 276 656Q279 653 283 652Q288 651 299 652Q310 652 332 657Q355 661 370 666L385 671L387 674Q388 677 388 679Q387 681 376 712Q365 743 358 758Q350 773 341 788Q332 802 322 813Q311 824 298 832Q284 840 274 843Q263 846 251 847Q240 848 227 845Q214 842 203 836Q191 829 188 826Q184 822 181 820Q178 819 169 808Q160 797 156 790Q152 784 148 774Q143 765 138 752Q134 740 129 714Q124 689 124 664Q125 639 129 623Q132 606 139 592Q146 577 153 566Q160 556 162 555Q164 553 167 549Q171 544 173 543Q176 542 182 536Q189 530 200 524Q211 518 225 513Q240 507 262 504Q283 501 301 502Q319 503 337 505Q354 508 377 513Q399 518 423 525Q447 532 514 557Q580 581 616 593Q652 605 668 609Q683 612 698 615Q712 617 725 617Q737 616 740 615Q742 615 745 611Q747 608 748 604Q749 600 749 587Q749 574 747 563Q745 552 741 536Q737 520 726 492Q715 463 703 439Q690 414 679 396Q668 379 654 360Q639 341 623 325Q607 309 598 302Q589 296 578 290Q567 285 559 284Q551 283 543 286Q535 289 527 296Q520 303 513 313Q507 322 496 342Q485 362 478 378Q471 395 460 428Q449 461 444 478Q439 495 437 500L435 504L432 505Q430 505 402 498Q374 490 345 486Q316 481 313 480Q311 478 311 476Q311 474 316 455Q321 437 334 399Q346 362 356 337Q365 313 375 293Q385 273 396 257Q406 240 415 228Q424 216 434 206Q444 197 456 188Q469 178 487 170Q505 161 522 158Q539 154 552 154Z" fill-rule="evenodd"/></g></svg> Planner</div>
+      <div class="phone-icons"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8Z"/><path d="M10 21h4"/></svg><div class="avatar">G</div></div>
+    </div>
+    <div class="nu-greet"><small>Olá,</small><strong>Gabriel</strong></div>
+  </div>
+  <div class="nu-body">
+    <div class="nu-balance-card">
+      <div class="nu-balance-head"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a2 2 0 0 1 2 2v12H5.5A2.5 2.5 0 0 1 3 16.5v-9Z"/><path d="M3 8h17"/><circle cx="16.5" cy="13.5" r="1"/></svg><span>Conta</span><span class="eye"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
+      <div class="nu-balance-value">R$ 4.820,50</div>
+      <div class="nu-balance-sub">Saldo atual</div>
+    </div>
+    <div class="quick-actions"><div class="quick-action primary"><div class="qa-circle"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><span>Gasto</span></div><div class="quick-action"><div class="qa-circle"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div><span>Renda</span></div><div class="quick-action"><div class="qa-circle"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><span>Contas</span></div><div class="quick-action"><div class="qa-circle"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><span>Simular</span></div></div>
+    <div class="phone-section-title"><strong>Contas a pagar</strong><span>ver todas</span></div>
+    <div class="nu-bill"><div class="bill-icon"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><div class="bill-main"><div class="bill-title">Energia elétrica</div><div class="bill-sub">Vence 28 dez</div></div><div class="amount">R$ 184,20</div></div>
+    <div class="nu-bill"><div class="bill-icon" style="color:var(--negative)"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><div class="bill-main"><div class="bill-title">Internet</div><div class="bill-sub">Atrasada · 20 dez</div></div><div class="amount negative">R$ 99,90</div></div>
+    <div class="phone-section-title"><strong>Gastos do mês</strong><span>R$ 2.140,90</span></div>
+    <div class="nu-bars">
+      <div class="nu-bar-row"><span>Moradia</span><div class="nu-bar-track"><div class="nu-bar-fill" style="width:82%"></div></div><strong>R$ 980</strong></div>
+      <div class="nu-bar-row"><span>Alimentação</span><div class="nu-bar-track"><div class="nu-bar-fill" style="width:54%"></div></div><strong>R$ 642</strong></div>
+      <div class="nu-bar-row"><span>Transporte</span><div class="nu-bar-track"><div class="nu-bar-fill" style="width:31%"></div></div><strong>R$ 318</strong></div>
+      <div class="nu-bar-row"><span>Lazer</span><div class="nu-bar-track"><div class="nu-bar-fill" style="width:16%"></div></div><strong>R$ 200</strong></div>
+    </div>
+    <div class="phone-section-title"><strong>Atividade</strong><span>ver extrato</span></div>
+    <div class="nu-tx"><div class="tx-icon"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2A2 2 0 0 0 9.4 17H17a2 2 0 0 0 2-1.6L20.5 8H6"/></svg></div><div class="tx-main"><div class="tx-title">Mercado do bairro</div><div class="tx-sub">Hoje · Alimentação</div></div><div class="amount expense">− R$ 142,90</div></div>
+    <div class="nu-tx"><div class="tx-icon"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div><div class="tx-main"><div class="tx-title">Salário</div><div class="tx-sub">05 dez · Renda fixa</div></div><div class="amount income">+ R$ 3.500,00</div></div>
+  </div>
+  <nav class="phone-nav"><div class="nav-item active"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Início</span><span class="nav-dot"></span></div><div class="nav-item"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Extratos</span><span class="nav-dot"></span></div><div class="nav-item"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Contas</span><span class="nav-dot"></span></div><div class="nav-item"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Planejar</span><span class="nav-dot"></span></div><div class="nav-item"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Perfil</span><span class="nav-dot"></span></div></nav>
+    </div></div>
+  </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Prós e riscos desta direção</h2><p>Para decidir qual base usar no design system final</p></div>
+    <div class="grid-2">
+      <div class="panel"><h3>Prós</h3><ul><li>Muito reconhecível e caloroso</li><li>Pills e tiles já testados em finanças</li><li>Excelente contraste no dark</li></ul></div>
+      <div class="panel"><h3>Riscos</h3><ul><li>Hero colorido pode competir com o dashboard</li><li>Visual muito próximo ao Nubank se as cores originais forem usadas</li><li>Muitos elementos arredondados exigem disciplina</li></ul></div>
+    </div>
+  </section>
+
+  <p class="footer-note">
+    Prévia de especificação do Marco 1 do Planner. Baseada em DESIGN.md público de Nubank (links acima), com tokens remapeados para a marca Planner (#5B21B6). Arquivo HTML autocontido, sem fontes, scripts, imagens ou CDNs externos. Nada aqui é código de produção.
+  </p>
+</div>
+</body>
+</html>

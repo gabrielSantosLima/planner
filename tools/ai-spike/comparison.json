@@ -1,0 +1,147 @@
+{
+  "subset": 19,
+  "rules": {
+    "name": "rules",
+    "cases": 19,
+    "metrics": {
+      "validJsonRate": 100,
+      "kindAccuracy": 100,
+      "amountAccuracy": 100,
+      "dateAccuracy": 100,
+      "descriptionAccuracy": 78.9,
+      "categoryAccuracy": 100,
+      "ignoreRecall": 100,
+      "ignoreFalsePositiveOnPositives": 0,
+      "wrongAmountOnPositives": 0
+    },
+    "latency": null
+  },
+  "models": [
+    {
+      "model": "gemma-3-270m-it-Q4_K_M.gguf",
+      "name": "gemma270m",
+      "cases": 19,
+      "metrics": {
+        "total": 19,
+        "positives": 13,
+        "negatives": 6,
+        "validJsonRate": 100,
+        "kindAccuracy": 68.4,
+        "amountAccuracy": 100,
+        "dateAccuracy": 94.7,
+        "descriptionAccuracy": 100,
+        "categoryAccuracy": 57.9,
+        "ignoreRecall": 50,
+        "ignoreFalsePositiveRate": 50,
+        "ignoreFalsePositiveOnPositives": 0,
+        "wrongAmountOnPositives": 0
+      },
+      "latency": {
+        "elapsedMs": {
+          "median": 4731,
+          "p95": 5090
+        },
+        "loadMs": {
+          "median": 3385.26,
+          "p95": 3507.64
+        },
+        "promptEvalMs": {
+          "median": 3349.01,
+          "p95": 3470.55
+        },
+        "evalMs": {
+          "median": 732.26,
+          "p95": 1017.41
+        },
+        "inferenceMs": {
+          "median": 4108.85,
+          "p95": 4367.11
+        }
+      }
+    },
+    {
+      "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "name": "qwen05b",
+      "cases": 19,
+      "metrics": {
+        "total": 19,
+        "positives": 13,
+        "negatives": 6,
+        "validJsonRate": 100,
+        "kindAccuracy": 52.6,
+        "amountAccuracy": 84.2,
+        "dateAccuracy": 89.5,
+        "descriptionAccuracy": 94.7,
+        "categoryAccuracy": 57.9,
+        "ignoreRecall": 50,
+        "ignoreFalsePositiveRate": 50,
+        "ignoreFalsePositiveOnPositives": 7.7,
+        "wrongAmountOnPositives": 15.4
+      },
+      "latency": {
+        "elapsedMs": {
+          "median": 14604,
+          "p95": 15120
+        },
+        "loadMs": {
+          "median": 12613.59,
+          "p95": 12994.87
+        },
+        "promptEvalMs": {
+          "median": 12591.35,
+          "p95": 12972.2
+        },
+        "evalMs": {
+          "median": 1512.63,
+          "p95": 1651.69
+        },
+        "inferenceMs": {
+          "median": 14120.81,
+          "p95": 14594.810000000001
+        }
+      }
+    },
+    {
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "name": "deepinfra-v41flash-1214",
+      "cases": 19,
+      "metrics": {
+        "total": 19,
+        "positives": 13,
+        "negatives": 6,
+        "validJsonRate": 100,
+        "kindAccuracy": 100,
+        "amountAccuracy": 100,
+        "dateAccuracy": 100,
+        "descriptionAccuracy": 100,
+        "categoryAccuracy": 100,
+        "ignoreRecall": 100,
+        "ignoreFalsePositiveRate": 0,
+        "ignoreFalsePositiveOnPositives": 0,
+        "wrongAmountOnPositives": 0
+      },
+      "latency": {
+        "elapsedMs": {
+          "median": 704,
+          "p95": 1253
+        },
+        "loadMs": {
+          "median": null,
+          "p95": null
+        },
+        "promptEvalMs": {
+          "median": null,
+          "p95": null
+        },
+        "evalMs": {
+          "median": null,
+          "p95": null
+        },
+        "inferenceMs": {
+          "median": null,
+          "p95": null
+        }
+      }
+    }
+  ]
+}

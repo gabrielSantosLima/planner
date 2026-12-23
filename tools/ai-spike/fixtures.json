@@ -1,0 +1,954 @@
+[
+  {
+    "id": "case-001",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Compra aprovada",
+    "text": "Compra aprovada de R$ 76,40 em Padaria Central em 23/12 às 09:14.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 7640,
+      "date": "2026-12-23",
+      "description": "Padaria Central",
+      "category": "Alimentação"
+    }
+  },
+  {
+    "id": "case-002",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Compra no débito",
+    "text": "Compra no débito de R$ 142,90 em Mercado do Bairro aprovada.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 14290,
+      "date": "2026-12-23",
+      "description": "Mercado do Bairro",
+      "category": "Alimentação"
+    }
+  },
+  {
+    "id": "case-003",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Compra aprovada",
+    "text": "Você fez uma compra de R$ 42,90 em Uber no crédito.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 4290,
+      "date": "2026-12-23",
+      "description": "Uber",
+      "category": "Transporte"
+    }
+  },
+  {
+    "id": "case-004",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Compra aprovada",
+    "text": "Compra aprovada: R$ 89,90 em Drogaria São Paulo.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 8990,
+      "date": "2026-12-23",
+      "description": "Drogaria São Paulo",
+      "category": "Saúde"
+    }
+  },
+  {
+    "id": "case-005",
+    "referenceDate": "2026-12-23",
+    "app": "Itaú",
+    "title": "Compra no crédito",
+    "text": "Compra aprovada no crédito de R$ 1.299,00 em Magazine Luiza.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 129900,
+      "date": "2026-12-23",
+      "description": "Magazine Luiza",
+      "category": "Compras"
+    }
+  },
+  {
+    "id": "case-006",
+    "referenceDate": "2026-12-23",
+    "app": "Itaú",
+    "title": "Compra no débito",
+    "text": "Compra no débito de R$ 32,50 em Estacionamento Central.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 3250,
+      "date": "2026-12-23",
+      "description": "Estacionamento Central",
+      "category": "Transporte"
+    }
+  },
+  {
+    "id": "case-007",
+    "referenceDate": "2026-12-23",
+    "app": "C6 Bank",
+    "title": "Compra aprovada",
+    "text": "Compra aprovada de R$ 59,90 em Netflix.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 5990,
+      "date": "2026-12-23",
+      "description": "Netflix",
+      "category": "Serviços e assinaturas"
+    }
+  },
+  {
+    "id": "case-008",
+    "referenceDate": "2026-12-23",
+    "app": "C6 Bank",
+    "title": "Compra aprovada",
+    "text": "Compra de R$ 18,90 em Cinema Cinemark aprovada.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 1890,
+      "date": "2026-12-23",
+      "description": "Cinema Cinemark",
+      "category": "Lazer"
+    }
+  },
+  {
+    "id": "case-009",
+    "referenceDate": "2026-12-23",
+    "app": "Mercado Pago",
+    "title": "Compra aprovada",
+    "text": "Compra aprovada de R$ 210,00 em Supermercado Dia.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 21000,
+      "date": "2026-12-23",
+      "description": "Supermercado Dia",
+      "category": "Alimentação"
+    }
+  },
+  {
+    "id": "case-010",
+    "referenceDate": "2026-12-23",
+    "app": "PicPay",
+    "title": "Compra aprovada",
+    "text": "Compra de R$ 35,00 em Restaurante Sabor Caseiro.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 3500,
+      "date": "2026-12-23",
+      "description": "Restaurante Sabor Caseiro",
+      "category": "Alimentação"
+    }
+  },
+  {
+    "id": "case-011",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Compra aprovada",
+    "text": "Compra aprovada de R$ 45,90 em Pet Shop Amigo Fiel.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 4590,
+      "date": "2026-12-23",
+      "description": "Pet Shop Amigo Fiel",
+      "category": "Pets"
+    }
+  },
+  {
+    "id": "case-012",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Compra aprovada",
+    "text": "Compra de R$ 120,00 em Escola de Idiomas Fluent.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 12000,
+      "date": "2026-12-23",
+      "description": "Escola de Idiomas Fluent",
+      "category": "Educação"
+    }
+  },
+  {
+    "id": "case-013",
+    "referenceDate": "2026-12-23",
+    "app": "Itaú",
+    "title": "Compra aprovada",
+    "text": "Compra aprovada de R$ 200,00 em Loja Roupas & Cia.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 20000,
+      "date": "2026-12-23",
+      "description": "Loja Roupas & Cia",
+      "category": "Compras"
+    }
+  },
+  {
+    "id": "case-014",
+    "referenceDate": "2026-12-23",
+    "app": "C6 Bank",
+    "title": "Compra aprovada",
+    "text": "Compra aprovada de R$ 28,90 em Academia Smart Fit.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 2890,
+      "date": "2026-12-23",
+      "description": "Academia Smart Fit",
+      "category": "Saúde"
+    }
+  },
+  {
+    "id": "case-015",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Compra aprovada",
+    "text": "Compra de R$ 64,50 em Posto Shell.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 6450,
+      "date": "2026-12-23",
+      "description": "Posto Shell",
+      "category": "Transporte"
+    }
+  },
+  {
+    "id": "case-016",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Compra aprovada",
+    "text": "Compra de R$ 149,90 em Livraria Cultura.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 14990,
+      "date": "2026-12-23",
+      "description": "Livraria Cultura",
+      "category": "Educação"
+    }
+  },
+  {
+    "id": "case-017",
+    "referenceDate": "2026-12-23",
+    "app": "Mercado Pago",
+    "title": "Compra aprovada",
+    "text": "Compra aprovada de R$ 73,20 em iFood.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 7320,
+      "date": "2026-12-23",
+      "description": "iFood",
+      "category": "Alimentação"
+    }
+  },
+  {
+    "id": "case-018",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Compra aprovada",
+    "text": "Compra aprovada de R$ 399,90 (3x) em Magazine Luiza.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 39990,
+      "date": "2026-12-23",
+      "description": "Magazine Luiza",
+      "category": "Compras"
+    }
+  },
+  {
+    "id": "case-019",
+    "referenceDate": "2026-12-23",
+    "app": "Itaú",
+    "title": "Compra parcelada",
+    "text": "Compra parcelada em 2x de R$ 250,00 em Loja de Móveis.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 25000,
+      "date": "2026-12-23",
+      "description": "Loja de Móveis",
+      "category": "Compras"
+    }
+  },
+  {
+    "id": "case-020",
+    "referenceDate": "2026-12-23",
+    "app": "C6 Bank",
+    "title": "Compra aprovada",
+    "text": "Compra de R$ 12,90 em Padaria Pão Quente ontem.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 1290,
+      "date": "2026-12-22",
+      "description": "Padaria Pão Quente",
+      "category": "Alimentação"
+    }
+  },
+  {
+    "id": "case-021",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Pix enviado",
+    "text": "Você enviou um Pix de R$ 120,00 para João Silva.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 12000,
+      "date": "2026-12-23",
+      "description": "João Silva",
+      "category": "Outros"
+    }
+  },
+  {
+    "id": "case-022",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Pix enviado",
+    "text": "Pix enviado no valor de R$ 89,90 para Ana Paula.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 8990,
+      "date": "2026-12-23",
+      "description": "Ana Paula",
+      "category": "Outros"
+    }
+  },
+  {
+    "id": "case-023",
+    "referenceDate": "2026-12-23",
+    "app": "Itaú",
+    "title": "Transferência enviada",
+    "text": "Transferência enviada de R$ 300,00 para Carlos Eduardo.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 30000,
+      "date": "2026-12-23",
+      "description": "Carlos Eduardo",
+      "category": "Outros"
+    }
+  },
+  {
+    "id": "case-024",
+    "referenceDate": "2026-12-23",
+    "app": "C6 Bank",
+    "title": "Pix enviado",
+    "text": "Pix de R$ 55,00 enviado para Fernanda Lima.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 5500,
+      "date": "2026-12-23",
+      "description": "Fernanda Lima",
+      "category": "Outros"
+    }
+  },
+  {
+    "id": "case-025",
+    "referenceDate": "2026-12-23",
+    "app": "PicPay",
+    "title": "Pix enviado",
+    "text": "Você pagou R$ 34,90 para Comércio Local via Pix.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 3490,
+      "date": "2026-12-23",
+      "description": "Comércio Local",
+      "category": "Outros"
+    }
+  },
+  {
+    "id": "case-026",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Pix enviado",
+    "text": "Transferência Pix de R$ 70,00 enviada para Lucas.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 7000,
+      "date": "2026-12-23",
+      "description": "Lucas",
+      "category": "Outros"
+    }
+  },
+  {
+    "id": "case-027",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Pix enviado",
+    "text": "Pix de R$ 15,50 para Padaria Central.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 1550,
+      "date": "2026-12-23",
+      "description": "Padaria Central",
+      "category": "Alimentação"
+    }
+  },
+  {
+    "id": "case-028",
+    "referenceDate": "2026-12-23",
+    "app": "Mercado Pago",
+    "title": "Transferência enviada",
+    "text": "Você transferiu R$ 200,00 para Auto Center Oficina.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 20000,
+      "date": "2026-12-23",
+      "description": "Auto Center Oficina",
+      "category": "Transporte"
+    }
+  },
+  {
+    "id": "case-029",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Pix recebido",
+    "text": "Você recebeu um Pix de R$ 250,00 de Maria Souza.",
+    "expected": {
+      "kind": "INCOME",
+      "amountCents": 25000,
+      "date": "2026-12-23",
+      "description": "Maria Souza",
+      "category": "Outros"
+    }
+  },
+  {
+    "id": "case-030",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Pix recebido",
+    "text": "Pix recebido de R$ 1.250,00 de Tech Ltda.",
+    "expected": {
+      "kind": "INCOME",
+      "amountCents": 125000,
+      "date": "2026-12-23",
+      "description": "Tech Ltda",
+      "category": "Outros"
+    }
+  },
+  {
+    "id": "case-031",
+    "referenceDate": "2026-12-23",
+    "app": "Itaú",
+    "title": "Salário creditado",
+    "text": "Salário de dezembro creditado: R$ 3.500,00.",
+    "expected": {
+      "kind": "INCOME",
+      "amountCents": 350000,
+      "date": "2026-12-23",
+      "description": "Salário",
+      "category": "Salário"
+    }
+  },
+  {
+    "id": "case-032",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Renda extra recebida",
+    "text": "Renda extra recebida: R$ 800,00 de Freelance Design.",
+    "expected": {
+      "kind": "INCOME",
+      "amountCents": 80000,
+      "date": "2026-12-23",
+      "description": "Freelance Design",
+      "category": "Renda extra"
+    }
+  },
+  {
+    "id": "case-033",
+    "referenceDate": "2026-12-23",
+    "app": "C6 Bank",
+    "title": "Transferência recebida",
+    "text": "Você recebeu R$ 75,00 de Carlos Eduardo.",
+    "expected": {
+      "kind": "INCOME",
+      "amountCents": 7500,
+      "date": "2026-12-23",
+      "description": "Carlos Eduardo",
+      "category": "Outros"
+    }
+  },
+  {
+    "id": "case-034",
+    "referenceDate": "2026-12-23",
+    "app": "PicPay",
+    "title": "Pix recebido",
+    "text": "Pix recebido de R$ 50,00 de Juliana.",
+    "expected": {
+      "kind": "INCOME",
+      "amountCents": 5000,
+      "date": "2026-12-23",
+      "description": "Juliana",
+      "category": "Outros"
+    }
+  },
+  {
+    "id": "case-035",
+    "referenceDate": "2026-12-23",
+    "app": "Mercado Pago",
+    "title": "Valor recebido",
+    "text": "Você recebeu R$ 120,00 da Venda de bicicleta.",
+    "expected": {
+      "kind": "INCOME",
+      "amountCents": 12000,
+      "date": "2026-12-23",
+      "description": "Venda de bicicleta",
+      "category": "Renda extra"
+    }
+  },
+  {
+    "id": "case-036",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Estorno recebido",
+    "text": "Estorno de R$ 42,90 recebido de Farmácia São João.",
+    "expected": {
+      "kind": "INCOME",
+      "amountCents": 4290,
+      "date": "2026-12-23",
+      "description": "Farmácia São João",
+      "category": "Outros"
+    }
+  },
+  {
+    "id": "case-037",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Rendimento recebido",
+    "text": "Rendimento de R$ 28,47 recebido na conta.",
+    "expected": {
+      "kind": "INCOME",
+      "amountCents": 2847,
+      "date": "2026-12-23",
+      "description": "Rendimento",
+      "category": "Outros"
+    }
+  },
+  {
+    "id": "case-038",
+    "referenceDate": "2026-12-23",
+    "app": "Itaú",
+    "title": "Depósito recebido",
+    "text": "Depósito recebido de R$ 500,00.",
+    "expected": {
+      "kind": "INCOME",
+      "amountCents": 50000,
+      "date": "2026-12-23",
+      "description": "Depósito",
+      "category": "Outros"
+    }
+  },
+  {
+    "id": "case-039",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Transferência recebida",
+    "text": "Transferência recebida de R$ 2.000,00 referente a Aluguel da casa.",
+    "expected": {
+      "kind": "INCOME",
+      "amountCents": 200000,
+      "date": "2026-12-23",
+      "description": "Aluguel da casa",
+      "category": "Renda extra"
+    }
+  },
+  {
+    "id": "case-040",
+    "referenceDate": "2026-12-23",
+    "app": "C6 Bank",
+    "title": "Salário creditado",
+    "text": "Salário creditado em conta: R$ 4.200,00.",
+    "expected": {
+      "kind": "INCOME",
+      "amountCents": 420000,
+      "date": "2026-12-23",
+      "description": "Salário",
+      "category": "Salário"
+    }
+  },
+  {
+    "id": "case-041",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Pagamento realizado",
+    "text": "Pagamento de conta realizado: R$ 184,20 Energia elétrica.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 18420,
+      "date": "2026-12-23",
+      "description": "Energia elétrica",
+      "category": "Moradia"
+    }
+  },
+  {
+    "id": "case-042",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Pagamento realizado",
+    "text": "Conta de internet paga com sucesso: R$ 99,90.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 9990,
+      "date": "2026-12-23",
+      "description": "internet",
+      "category": "Moradia"
+    }
+  },
+  {
+    "id": "case-043",
+    "referenceDate": "2026-12-23",
+    "app": "Itaú",
+    "title": "Boleto pago",
+    "text": "Pagamento de boleto realizado: R$ 1.450,00 Aluguel.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 145000,
+      "date": "2026-12-23",
+      "description": "Aluguel",
+      "category": "Moradia"
+    }
+  },
+  {
+    "id": "case-044",
+    "referenceDate": "2026-12-23",
+    "app": "C6 Bank",
+    "title": "Débito automático",
+    "text": "Débito automático de R$ 129,90 referente à conta de água.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 12990,
+      "date": "2026-12-23",
+      "description": "conta de água",
+      "category": "Moradia"
+    }
+  },
+  {
+    "id": "case-045",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Boleto pago",
+    "text": "Pagamento de boleto de R$ 320,00 em Faculdade.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 32000,
+      "date": "2026-12-23",
+      "description": "Faculdade",
+      "category": "Educação"
+    }
+  },
+  {
+    "id": "case-046",
+    "referenceDate": "2026-12-23",
+    "app": "Mercado Pago",
+    "title": "Pagamento realizado",
+    "text": "Pagamento realizado de R$ 75,00 para Internet Banda Larga.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 7500,
+      "date": "2026-12-23",
+      "description": "Internet Banda Larga",
+      "category": "Moradia"
+    }
+  },
+  {
+    "id": "case-047",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Empréstimo pago",
+    "text": "Pagamento de empréstimo de R$ 350,00 realizado.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 35000,
+      "date": "2026-12-23",
+      "description": "empréstimo",
+      "category": "Dívidas e empréstimos"
+    }
+  },
+  {
+    "id": "case-048",
+    "referenceDate": "2026-12-23",
+    "app": "Itaú",
+    "title": "Imposto pago",
+    "text": "DAS de MEI pago: R$ 71,00.",
+    "expected": {
+      "kind": "EXPENSE",
+      "amountCents": 7100,
+      "date": "2026-12-23",
+      "description": "DAS de MEI",
+      "category": "Impostos e taxas"
+    }
+  },
+  {
+    "id": "case-049",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Código de verificação",
+    "text": "Seu código de verificação é 482913. Nunca compartilhe.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-050",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Código Pix",
+    "text": "Código Pix: 123456. Não compartilhe com ninguém.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-051",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Promoção",
+    "text": "Promoção: cashback de até 10% nas compras com seu cartão.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-052",
+    "referenceDate": "2026-12-23",
+    "app": "C6 Bank",
+    "title": "Oferta",
+    "text": "Oferta especial: limite pré-aprovado de R$ 5.000,00 disponível.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-053",
+    "referenceDate": "2026-12-23",
+    "app": "Itaú",
+    "title": "Fatura fechada",
+    "text": "Sua fatura fechou em R$ 1.234,56 com vencimento dia 28/12.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-054",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Cartão bloqueado",
+    "text": "Seu cartão foi bloqueado preventivamente.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-055",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Boleto gerado",
+    "text": "Boleto gerado no valor de R$ 184,20, vencimento 28/12.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-056",
+    "referenceDate": "2026-12-23",
+    "app": "Mercado Pago",
+    "title": "Empréstimo disponível",
+    "text": "Você tem R$ 200,00 disponíveis para empréstimo.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-057",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Pix agendado",
+    "text": "Pix agendado de R$ 120,00 para 26/12.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-058",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Transferência agendada",
+    "text": "Transferência agendada de R$ 500,00 para 30/12.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-059",
+    "referenceDate": "2026-12-23",
+    "app": "C6 Bank",
+    "title": "Fatura disponível",
+    "text": "Sua fatura disponível é de R$ 2.340,00.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-060",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Limite alterado",
+    "text": "Limite do cartão alterado para R$ 6.000,00.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-061",
+    "referenceDate": "2026-12-23",
+    "app": "PicPay",
+    "title": "Cupom",
+    "text": "Cupom de R$ 20,00 para sua próxima compra.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-062",
+    "referenceDate": "2026-12-23",
+    "app": "Itaú",
+    "title": "Novo limite",
+    "text": "Novo limite disponível de R$ 3.000,00.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-063",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Saldo",
+    "text": "Seu saldo é de R$ 4.820,50.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-064",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Vencimento",
+    "text": "Boleto de R$ 99,90 vence amanhã.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-065",
+    "referenceDate": "2026-12-23",
+    "app": "Nubank",
+    "title": "Cashback acumulado",
+    "text": "Você acumulou R$ 12,50 de cashback.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-066",
+    "referenceDate": "2026-12-23",
+    "app": "C6 Bank",
+    "title": "Parcela agendada",
+    "text": "Parcela de R$ 250,00 agendada para 30/12.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-067",
+    "referenceDate": "2026-12-23",
+    "app": "Inter",
+    "title": "Compra recusada",
+    "text": "Aviso: tentativa de compra de R$ 89,90 foi recusada por saldo insuficiente.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  },
+  {
+    "id": "case-068",
+    "referenceDate": "2026-12-23",
+    "app": "Mercado Pago",
+    "title": "Pagamento pendente",
+    "text": "Seu pagamento de R$ 50,00 está pendente de aprovação.",
+    "expected": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  }
+]

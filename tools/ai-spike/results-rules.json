@@ -1,0 +1,1293 @@
+{
+  "summary": {
+    "total": 68,
+    "positives": 48,
+    "negatives": 20,
+    "validJsonRate": 1,
+    "kindAccuracy": 1,
+    "amountAccuracy": 1,
+    "dateAccuracy": 1,
+    "descriptionAccuracy": 0.9411764705882353,
+    "categoryAccuracy": 1,
+    "ignoreRecall": 1,
+    "ignoreFalsePositiveRate": 0,
+    "ignoreFalsePositiveOnPositives": 0,
+    "wrongAmountOnPositives": 0
+  },
+  "rows": [
+    {
+      "id": "case-001",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-002",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-003",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-004",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-005",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-006",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-007",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-008",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-009",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-010",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-011",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-012",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-013",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-014",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-015",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-016",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-017",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-018",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-019",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": false,
+      "category": true
+    },
+    {
+      "id": "case-020",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-021",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-022",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-023",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-024",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-025",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-026",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-027",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-028",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-029",
+      "expectedKind": "INCOME",
+      "predKind": "INCOME",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-030",
+      "expectedKind": "INCOME",
+      "predKind": "INCOME",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-031",
+      "expectedKind": "INCOME",
+      "predKind": "INCOME",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-032",
+      "expectedKind": "INCOME",
+      "predKind": "INCOME",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": false,
+      "category": true
+    },
+    {
+      "id": "case-033",
+      "expectedKind": "INCOME",
+      "predKind": "INCOME",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-034",
+      "expectedKind": "INCOME",
+      "predKind": "INCOME",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-035",
+      "expectedKind": "INCOME",
+      "predKind": "INCOME",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-036",
+      "expectedKind": "INCOME",
+      "predKind": "INCOME",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-037",
+      "expectedKind": "INCOME",
+      "predKind": "INCOME",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-038",
+      "expectedKind": "INCOME",
+      "predKind": "INCOME",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-039",
+      "expectedKind": "INCOME",
+      "predKind": "INCOME",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-040",
+      "expectedKind": "INCOME",
+      "predKind": "INCOME",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-041",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": false,
+      "category": true
+    },
+    {
+      "id": "case-042",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-043",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": false,
+      "category": true
+    },
+    {
+      "id": "case-044",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-045",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-046",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-047",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-048",
+      "expectedKind": "EXPENSE",
+      "predKind": "EXPENSE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-049",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-050",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-051",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-052",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-053",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-054",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-055",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-056",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-057",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-058",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-059",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-060",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-061",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-062",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-063",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-064",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-065",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-066",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-067",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    },
+    {
+      "id": "case-068",
+      "expectedKind": "IGNORE",
+      "predKind": "IGNORE",
+      "validJson": true,
+      "kind": true,
+      "amount": true,
+      "date": true,
+      "description": true,
+      "category": true
+    }
+  ],
+  "predictions": {
+    "case-001": {
+      "kind": "EXPENSE",
+      "amountCents": 7640,
+      "date": "2026-12-23",
+      "description": "Padaria Central",
+      "category": "Alimentação",
+      "app": "Nubank"
+    },
+    "case-002": {
+      "kind": "EXPENSE",
+      "amountCents": 14290,
+      "date": "2026-12-23",
+      "description": "Mercado do Bairro",
+      "category": "Alimentação",
+      "app": "Nubank"
+    },
+    "case-003": {
+      "kind": "EXPENSE",
+      "amountCents": 4290,
+      "date": "2026-12-23",
+      "description": "Uber no crédito",
+      "category": "Transporte",
+      "app": "Inter"
+    },
+    "case-004": {
+      "kind": "EXPENSE",
+      "amountCents": 8990,
+      "date": "2026-12-23",
+      "description": "Drogaria São Paulo",
+      "category": "Saúde",
+      "app": "Inter"
+    },
+    "case-005": {
+      "kind": "EXPENSE",
+      "amountCents": 129900,
+      "date": "2026-12-23",
+      "description": "Magazine Luiza",
+      "category": "Compras",
+      "app": "Itaú"
+    },
+    "case-006": {
+      "kind": "EXPENSE",
+      "amountCents": 3250,
+      "date": "2026-12-23",
+      "description": "Estacionamento Central",
+      "category": "Transporte",
+      "app": "Itaú"
+    },
+    "case-007": {
+      "kind": "EXPENSE",
+      "amountCents": 5990,
+      "date": "2026-12-23",
+      "description": "Netflix",
+      "category": "Serviços e assinaturas",
+      "app": "C6 Bank"
+    },
+    "case-008": {
+      "kind": "EXPENSE",
+      "amountCents": 1890,
+      "date": "2026-12-23",
+      "description": "Cinema Cinemark",
+      "category": "Lazer",
+      "app": "C6 Bank"
+    },
+    "case-009": {
+      "kind": "EXPENSE",
+      "amountCents": 21000,
+      "date": "2026-12-23",
+      "description": "Supermercado Dia",
+      "category": "Alimentação",
+      "app": "Mercado Pago"
+    },
+    "case-010": {
+      "kind": "EXPENSE",
+      "amountCents": 3500,
+      "date": "2026-12-23",
+      "description": "Restaurante Sabor Caseiro",
+      "category": "Alimentação",
+      "app": "PicPay"
+    },
+    "case-011": {
+      "kind": "EXPENSE",
+      "amountCents": 4590,
+      "date": "2026-12-23",
+      "description": "Pet Shop Amigo Fiel",
+      "category": "Pets",
+      "app": "Nubank"
+    },
+    "case-012": {
+      "kind": "EXPENSE",
+      "amountCents": 12000,
+      "date": "2026-12-23",
+      "description": "Escola de Idiomas Fluent",
+      "category": "Educação",
+      "app": "Inter"
+    },
+    "case-013": {
+      "kind": "EXPENSE",
+      "amountCents": 20000,
+      "date": "2026-12-23",
+      "description": "Loja Roupas & Cia",
+      "category": "Compras",
+      "app": "Itaú"
+    },
+    "case-014": {
+      "kind": "EXPENSE",
+      "amountCents": 2890,
+      "date": "2026-12-23",
+      "description": "Academia Smart Fit",
+      "category": "Saúde",
+      "app": "C6 Bank"
+    },
+    "case-015": {
+      "kind": "EXPENSE",
+      "amountCents": 6450,
+      "date": "2026-12-23",
+      "description": "Posto Shell",
+      "category": "Transporte",
+      "app": "Nubank"
+    },
+    "case-016": {
+      "kind": "EXPENSE",
+      "amountCents": 14990,
+      "date": "2026-12-23",
+      "description": "Livraria Cultura",
+      "category": "Educação",
+      "app": "Inter"
+    },
+    "case-017": {
+      "kind": "EXPENSE",
+      "amountCents": 7320,
+      "date": "2026-12-23",
+      "description": "iFood",
+      "category": "Alimentação",
+      "app": "Mercado Pago"
+    },
+    "case-018": {
+      "kind": "EXPENSE",
+      "amountCents": 39990,
+      "date": "2026-12-23",
+      "description": "Magazine Luiza",
+      "category": "Compras",
+      "app": "Nubank"
+    },
+    "case-019": {
+      "kind": "EXPENSE",
+      "amountCents": 25000,
+      "date": "2026-12-23",
+      "description": "2x de R$ 250",
+      "category": "Compras",
+      "app": "Itaú"
+    },
+    "case-020": {
+      "kind": "EXPENSE",
+      "amountCents": 1290,
+      "date": "2026-12-22",
+      "description": "Padaria Pão Quente ontem",
+      "category": "Alimentação",
+      "app": "C6 Bank"
+    },
+    "case-021": {
+      "kind": "EXPENSE",
+      "amountCents": 12000,
+      "date": "2026-12-23",
+      "description": "João Silva",
+      "category": "Outros",
+      "app": "Nubank"
+    },
+    "case-022": {
+      "kind": "EXPENSE",
+      "amountCents": 8990,
+      "date": "2026-12-23",
+      "description": "Ana Paula",
+      "category": "Outros",
+      "app": "Inter"
+    },
+    "case-023": {
+      "kind": "EXPENSE",
+      "amountCents": 30000,
+      "date": "2026-12-23",
+      "description": "Carlos Eduardo",
+      "category": "Outros",
+      "app": "Itaú"
+    },
+    "case-024": {
+      "kind": "EXPENSE",
+      "amountCents": 5500,
+      "date": "2026-12-23",
+      "description": "Fernanda Lima",
+      "category": "Outros",
+      "app": "C6 Bank"
+    },
+    "case-025": {
+      "kind": "EXPENSE",
+      "amountCents": 3490,
+      "date": "2026-12-23",
+      "description": "Comércio Local",
+      "category": "Outros",
+      "app": "PicPay"
+    },
+    "case-026": {
+      "kind": "EXPENSE",
+      "amountCents": 7000,
+      "date": "2026-12-23",
+      "description": "Lucas",
+      "category": "Outros",
+      "app": "Nubank"
+    },
+    "case-027": {
+      "kind": "EXPENSE",
+      "amountCents": 1550,
+      "date": "2026-12-23",
+      "description": "Padaria Central",
+      "category": "Alimentação",
+      "app": "Inter"
+    },
+    "case-028": {
+      "kind": "EXPENSE",
+      "amountCents": 20000,
+      "date": "2026-12-23",
+      "description": "Auto Center Oficina",
+      "category": "Transporte",
+      "app": "Mercado Pago"
+    },
+    "case-029": {
+      "kind": "INCOME",
+      "amountCents": 25000,
+      "date": "2026-12-23",
+      "description": "Maria Souza",
+      "category": "Outros",
+      "app": "Nubank"
+    },
+    "case-030": {
+      "kind": "INCOME",
+      "amountCents": 125000,
+      "date": "2026-12-23",
+      "description": "Tech Ltda",
+      "category": "Outros",
+      "app": "Inter"
+    },
+    "case-031": {
+      "kind": "INCOME",
+      "amountCents": 350000,
+      "date": "2026-12-23",
+      "description": "Salário",
+      "category": "Salário",
+      "app": "Itaú"
+    },
+    "case-032": {
+      "kind": "INCOME",
+      "amountCents": 80000,
+      "date": "2026-12-23",
+      "description": "Renda extra",
+      "category": "Renda extra",
+      "app": "Nubank"
+    },
+    "case-033": {
+      "kind": "INCOME",
+      "amountCents": 7500,
+      "date": "2026-12-23",
+      "description": "Carlos Eduardo",
+      "category": "Outros",
+      "app": "C6 Bank"
+    },
+    "case-034": {
+      "kind": "INCOME",
+      "amountCents": 5000,
+      "date": "2026-12-23",
+      "description": "Juliana",
+      "category": "Outros",
+      "app": "PicPay"
+    },
+    "case-035": {
+      "kind": "INCOME",
+      "amountCents": 12000,
+      "date": "2026-12-23",
+      "description": "Venda de bicicleta",
+      "category": "Renda extra",
+      "app": "Mercado Pago"
+    },
+    "case-036": {
+      "kind": "INCOME",
+      "amountCents": 4290,
+      "date": "2026-12-23",
+      "description": "Farmácia São João",
+      "category": "Outros",
+      "app": "Nubank"
+    },
+    "case-037": {
+      "kind": "INCOME",
+      "amountCents": 2847,
+      "date": "2026-12-23",
+      "description": "Rendimento",
+      "category": "Outros",
+      "app": "Inter"
+    },
+    "case-038": {
+      "kind": "INCOME",
+      "amountCents": 50000,
+      "date": "2026-12-23",
+      "description": "Depósito",
+      "category": "Outros",
+      "app": "Itaú"
+    },
+    "case-039": {
+      "kind": "INCOME",
+      "amountCents": 200000,
+      "date": "2026-12-23",
+      "description": "Aluguel da casa",
+      "category": "Renda extra",
+      "app": "Nubank"
+    },
+    "case-040": {
+      "kind": "INCOME",
+      "amountCents": 420000,
+      "date": "2026-12-23",
+      "description": "Salário",
+      "category": "Salário",
+      "app": "C6 Bank"
+    },
+    "case-041": {
+      "kind": "EXPENSE",
+      "amountCents": 18420,
+      "date": "2026-12-23",
+      "description": "conta",
+      "category": "Moradia",
+      "app": "Nubank"
+    },
+    "case-042": {
+      "kind": "EXPENSE",
+      "amountCents": 9990,
+      "date": "2026-12-23",
+      "description": "internet",
+      "category": "Moradia",
+      "app": "Inter"
+    },
+    "case-043": {
+      "kind": "EXPENSE",
+      "amountCents": 145000,
+      "date": "2026-12-23",
+      "description": "boleto",
+      "category": "Moradia",
+      "app": "Itaú"
+    },
+    "case-044": {
+      "kind": "EXPENSE",
+      "amountCents": 12990,
+      "date": "2026-12-23",
+      "description": "conta de água",
+      "category": "Moradia",
+      "app": "C6 Bank"
+    },
+    "case-045": {
+      "kind": "EXPENSE",
+      "amountCents": 32000,
+      "date": "2026-12-23",
+      "description": "Faculdade",
+      "category": "Educação",
+      "app": "Nubank"
+    },
+    "case-046": {
+      "kind": "EXPENSE",
+      "amountCents": 7500,
+      "date": "2026-12-23",
+      "description": "Internet Banda Larga",
+      "category": "Moradia",
+      "app": "Mercado Pago"
+    },
+    "case-047": {
+      "kind": "EXPENSE",
+      "amountCents": 35000,
+      "date": "2026-12-23",
+      "description": "empréstimo de R$ 350",
+      "category": "Dívidas e empréstimos",
+      "app": "Inter"
+    },
+    "case-048": {
+      "kind": "EXPENSE",
+      "amountCents": 7100,
+      "date": "2026-12-23",
+      "description": "DAS de MEI",
+      "category": "Impostos e taxas",
+      "app": "Itaú"
+    },
+    "case-049": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-050": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-051": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-052": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-053": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-054": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-055": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-056": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-057": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-058": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-059": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-060": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-061": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-062": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-063": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-064": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-065": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-066": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-067": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    },
+    "case-068": {
+      "kind": "IGNORE",
+      "amountCents": null,
+      "date": null,
+      "description": null,
+      "category": null
+    }
+  }
+}
