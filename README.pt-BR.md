@@ -24,6 +24,7 @@ Planner é um aplicativo Android para controle e planejamento de gastos. Todos o
 - Contas a pagar com vencimento, status, recorrência (semanal, mensal, anual) e parcelamento.
 - Cálculo de saldo: saldo inicial opcional + rendas recebidas − gastos pagos.
 - Dashboard: saldo atual, gastos × rendas do mês, categorias, próximas contas (30 dias), atrasadas e atividade recente.
+- Simulador de compras: saldo atual menos contas pendentes dos próximos 30 dias, à vista ou parcelado, sem renda futura.
 - Lembretes locais configuráveis (1 dia antes, no vencimento, atrasadas) e bloqueio biométrico/PIN.
 - Backup e restauração de arquivo SQLite simples via seletor de arquivos do Android.
 - Captura de notificações com `NotificationListenerService`, filtro/dedup locais e fila de revisão obrigatória.

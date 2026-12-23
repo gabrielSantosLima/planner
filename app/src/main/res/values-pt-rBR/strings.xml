@@ -5,6 +5,7 @@
     <string name="nav_home">Início</string>
     <string name="nav_transactions">Extratos</string>
     <string name="nav_bills">Contas</string>
+    <string name="nav_planning">Planejar</string>
     <string name="nav_settings">Perfil</string>
     <string name="dashboard_subtitle">Seu mês em resumo</string>
     <string name="transactions_subtitle">Gastos e rendas</string>
@@ -159,4 +160,25 @@
     <string name="onboarding_enable_ai">Ativar IA remota</string>
     <string name="onboarding_skip_ai">Agora não — usar regras locais</string>
     <string name="onboarding_local_note">Todos os lançamentos, contas e configurações ficam no seu aparelho. O backup é um arquivo SQLite local.</string>
+    <string name="planning_subtitle">Posso comprar?</string>
+    <string name="simulator_title">Simulador de compras</string>
+    <string name="simulator_item">Item ou descrição (opcional)</string>
+    <string name="simulator_price">Preço (R$)</string>
+    <string name="simulator_installments">Pagamento</string>
+    <string name="cash">À vista</string>
+    <string name="simulator_available_title">Quanto você tem disponível</string>
+    <string name="simulator_upcoming_bills">Contas dos próximos 30 dias</string>
+    <string name="simulator_available">Disponível</string>
+    <string name="simulator_fits">Cabe no orçamento</string>
+    <string name="simulator_does_not_fit">Não cabe no orçamento</string>
+    <string name="simulator_missing_amount">Faltam %1$s considerando os próximos 30 dias.</string>
+    <string name="simulator_tight">Cabe, mas deixa menos de R$ 100,00 de folga.</string>
+    <string name="simulator_fits_detail">As próximas contas continuam cobertas.</string>
+    <string name="simulator_available_before">Disponível antes da compra</string>
+    <string name="simulator_installment_plan">Parcelamento (%1$dx)</string>
+    <string name="simulator_installment_note">Compromisso total</string>
+    <string name="simulator_after_first">Saldo após a 1ª parcela</string>
+    <string name="simulator_after_purchase">Saldo após a compra</string>
+    <string name="simulator_fits_note">O cálculo considera apenas a 1ª parcela dentro dos 30 dias; as demais parcelas ainda comprometem renda futura.</string>
+    <string name="simulator_rules_note">Regra: saldo atual menos contas pendentes dos próximos 30 dias (incluindo atrasadas). Rendas futuras não são consideradas e o simulador não cria lançamentos nem contas.</string>
 </resources>

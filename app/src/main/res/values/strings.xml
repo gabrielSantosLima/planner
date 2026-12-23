@@ -5,6 +5,7 @@
     <string name="nav_home">Home</string>
     <string name="nav_transactions">Transactions</string>
     <string name="nav_bills">Bills</string>
+    <string name="nav_planning">Plan</string>
     <string name="nav_settings">Profile</string>
     <string name="dashboard_subtitle">Your month at a glance</string>
     <string name="transactions_subtitle">Expenses and income</string>
@@ -159,4 +160,25 @@
     <string name="onboarding_enable_ai">Enable remote AI</string>
     <string name="onboarding_skip_ai">Not now — use local rules</string>
     <string name="onboarding_local_note">All transactions, bills and settings stay on your device. Backup is a local SQLite file.</string>
+    <string name="planning_subtitle">Can I buy it?</string>
+    <string name="simulator_title">Purchase simulator</string>
+    <string name="simulator_item">Item or description (optional)</string>
+    <string name="simulator_price">Price (BRL)</string>
+    <string name="simulator_installments">Payment</string>
+    <string name="cash">Cash</string>
+    <string name="simulator_available_title">What you have available</string>
+    <string name="simulator_upcoming_bills">Bills due in the next 30 days</string>
+    <string name="simulator_available">Available</string>
+    <string name="simulator_fits">It fits in your budget</string>
+    <string name="simulator_does_not_fit">It does not fit in your budget</string>
+    <string name="simulator_missing_amount">You are short by %1$s based on the next 30 days.</string>
+    <string name="simulator_tight">It fits, but leaves less than R$ 100.00 of cushion.</string>
+    <string name="simulator_fits_detail">Upcoming bills remain covered.</string>
+    <string name="simulator_available_before">Available before purchase</string>
+    <string name="simulator_installment_plan">Installment plan (%1$dx)</string>
+    <string name="simulator_installment_note">Total commitment</string>
+    <string name="simulator_after_first">Balance after the 1st installment</string>
+    <string name="simulator_after_purchase">Balance after purchase</string>
+    <string name="simulator_fits_note">The calculation considers only the 1st installment within the 30-day window; the remaining installments still commit future income.</string>
+    <string name="simulator_rules_note">Rule: current balance minus pending bills due in the next 30 days (including overdue bills). Future income is not considered and no transaction or bill is created by the simulator.</string>
 </resources>

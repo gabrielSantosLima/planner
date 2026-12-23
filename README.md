@@ -24,6 +24,7 @@ Planner is an Android application for controlling and planning expenses. All fin
 - Payable bills with due dates, status, recurrence (weekly, monthly, yearly) and installment plans.
 - Balance calculation: optional initial balance + received income − paid expenses.
 - Dashboard: current balance, monthly expenses vs income, category breakdown, upcoming bills (30 days), overdue alert and recent activity.
+- Purchase simulator: current balance minus pending bills due in the next 30 days, cash or installments, no future income.
 - Configurable local bill reminders (1 day before, due day, overdue) and biometric/PIN app lock.
 - Plain SQLite backup export/import via the Android file picker.
 - Notification capture through `NotificationListenerService` with local filter/dedup and mandatory draft review queue.

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.ReceiptLong
@@ -93,7 +94,8 @@ fun AppRoot(viewModel: PlannerViewModel) {
                             TabItem(0, R.string.nav_home, Icons.Outlined.Home),
                             TabItem(1, R.string.nav_transactions, Icons.Outlined.SwapHoriz),
                             TabItem(2, R.string.nav_bills, Icons.Outlined.ReceiptLong),
-                            TabItem(3, R.string.nav_settings, Icons.Outlined.Person),
+                            TabItem(3, R.string.nav_planning, Icons.Outlined.Calculate),
+                            TabItem(4, R.string.nav_settings, Icons.Outlined.Person),
                         )
                         items.forEach { item ->
                             NavigationBarItem(
@@ -122,6 +124,7 @@ fun AppRoot(viewModel: PlannerViewModel) {
                         )
                         1 -> TransactionsScreen(viewModel)
                         2 -> BillsScreen(viewModel)
+                        3 -> PlanningScreen(viewModel)
                         else -> SettingsScreen(
                             viewModel = viewModel,
                             onOpenCategories = { overlay = "categories" },

@@ -161,6 +161,54 @@ class DomainTest {
         assertTrue(PromptBuilder.userPrompt(input("Nubank", "T", "x")).contains("2026-12-23"))
     }
 
+    @Test
+    fun purchaseSimulatorUses30DayWindowIncludingOverdueAndExcludesPaidOrLaterBills() {
+        val today = referenceDay
+        val bills = listOf(
+            com.planner.app.domain.SimulatedBill(10_000L, today - 1, com.planner.app.domain.BillStatus.PENDING),
+            com.planner.app.domain.SimulatedBill(20_000L, today + 30, com.planner.app.domain.BillStatus.PENDING),
+            com.planner.app.domain.SimulatedBill(30_000L, today + 31, com.planner.app.domain.BillStatus.PENDING),
+            com.planner.app.domain.SimulatedBill(5_000L, today + 2, com.planner.app.domain.BillStatus.PAID),
+        )
+        assertEquals(30_000L, com.planner.app.domain.PurchaseSimulator.upcomingBillsTotal(bills, today))
+    }
+
+    @Test
+    fun purchaseSimulatorCashAndInstallments() {
+        val simulator = com.planner.app.domain.PurchaseSimulator
+        val availableAfterBills = simulator.calculate(
+            balanceCents = 100_000L,
+            upcomingBillsCents = 30_000L,
+            priceCents = 60_000L,
+            installments = 1,
+        )
+        assertEquals(70_000L, availableAfterBills.availableCents)
+        assertEquals(10_000L, availableAfterBills.afterPurchaseCents)
+        assertTrue(availableAfterBills.fits)
+        assertFalse(availableAfterBills.tight)
+
+        val tight = simulator.calculate(100_000L, 30_000L, 60_001L, 1)
+        assertTrue(tight.fits)
+        assertTrue(tight.tight)
+
+        val doesNotFit = simulator.calculate(100_000L, 30_000L, 80_000L, 1)
+        assertFalse(doesNotFit.fits)
+        assertEquals(-10_000L, doesNotFit.afterPurchaseCents)
+
+        val installments = simulator.calculate(100_000L, 30_000L, 90_000L, 3)
+        assertEquals(listOf(30_000L, 30_000L, 30_000L), installments.installmentAmountsCents)
+        assertEquals(30_000L, installments.upfrontCommitmentCents)
+        assertEquals(40_000L, installments.afterPurchaseCents)
+        assertEquals(90_000L, installments.totalCommitmentCents)
+        assertTrue(installments.fits)
+
+        val withRemainder = simulator.calculate(100_000L, 30_000L, 100_000L, 3)
+        assertEquals(listOf(33_334L, 33_333L, 33_333L), withRemainder.installmentAmountsCents)
+        assertEquals(33_334L, withRemainder.upfrontCommitmentCents)
+        assertEquals(36_666L, withRemainder.afterPurchaseCents)
+        assertTrue(withRemainder.fits)
+    }
+
     private fun input(app: String, title: String, text: String) = NotificationInput(
         packageName = "com.example.bank",
         appLabel = app,
