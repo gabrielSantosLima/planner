@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Undo
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -46,12 +46,11 @@ fun BillsScreen(viewModel: PlannerViewModel) {
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
             ScreenHeader(
                 title = stringResource(R.string.nav_bills),
-                subtitle = stringResource(R.string.bills_subtitle),
                 trailing = {
                     PillButton(
                         text = stringResource(R.string.add),
@@ -153,25 +152,43 @@ private fun BillCard(
                 )
                 val meta = buildList {
                     categoryName?.let { add(it) }
-                    add(stringResource(if (overdue) R.string.overdue_on else R.string.due_on, DateUtils.format(bill.dueDate)))
-                    if (paid) add(stringResource(R.string.paid))
+                    add(stringResource(R.string.due_on, DateUtils.format(bill.dueDate)))
                 }.joinToString(" · ")
                 Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-                Text(
-                    MoneyFormat.format(bill.amountCents),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = when {
-                        paid -> MaterialTheme.colorScheme.onSurfaceVariant
-                        overdue -> colors.danger
-                        else -> MaterialTheme.colorScheme.onSurface
-                    },
-                    modifier = Modifier.padding(top = 2.dp),
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.padding(top = 4.dp),
+                ) {
+                    Text(
+                        MoneyFormat.format(bill.amountCents),
+                        style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
+                        fontWeight = FontWeight.Bold,
+                        color = when {
+                            paid -> MaterialTheme.colorScheme.onSurfaceVariant
+                            overdue -> colors.danger
+                            else -> MaterialTheme.colorScheme.onSurface
+                        },
+                    )
+                    StatusBadge(
+                        text = stringResource(
+                            when {
+                                paid -> R.string.paid
+                                overdue -> R.string.overdue
+                                else -> R.string.pending
+                            },
+                        ),
+                        color = when {
+                            paid -> colors.income
+                            overdue -> colors.danger
+                            else -> colors.warning
+                        },
+                    )
+                }
             }
             IconButton(onClick = onTogglePaid) {
                 Icon(
-                    imageVector = if (paid) Icons.Outlined.Undo else Icons.Outlined.CheckCircle,
+                    imageVector = if (paid) Icons.AutoMirrored.Outlined.Undo else Icons.Outlined.CheckCircle,
                     contentDescription = stringResource(if (paid) R.string.mark_unpaid else R.string.mark_paid),
                     tint = if (paid) MaterialTheme.colorScheme.onSurfaceVariant else colors.income,
                     modifier = Modifier.size(24.dp),

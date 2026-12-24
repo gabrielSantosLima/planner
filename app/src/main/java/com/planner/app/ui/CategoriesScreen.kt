@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -38,12 +37,11 @@ fun CategoriesScreen(viewModel: PlannerViewModel, onBack: () -> Unit) {
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
             ScreenHeader(
                 title = stringResource(R.string.categories),
-                subtitle = stringResource(R.string.categories_hint),
                 trailing = {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         PillButton(text = stringResource(R.string.add), onClick = { showAdd = true })
@@ -97,12 +95,11 @@ fun CategoriesScreen(viewModel: PlannerViewModel, onBack: () -> Unit) {
             onDismissRequest = { showAdd = false },
             title = { Text(stringResource(R.string.new_category)) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
+                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    PlannerTextField(
                         value = name,
                         onValueChange = { name = it },
-                        label = { Text(stringResource(R.string.name)) },
-                        singleLine = true,
+                        label = stringResource(R.string.name),
                         modifier = Modifier.fillMaxWidth(),
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -129,11 +126,11 @@ fun CategoriesScreen(viewModel: PlannerViewModel, onBack: () -> Unit) {
             onDismissRequest = { editing = null },
             title = { Text(stringResource(R.string.rename_category)) },
             text = {
-                OutlinedTextField(
+                PlannerTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text(stringResource(R.string.name)) },
-                    singleLine = true,
+                    label = stringResource(R.string.name),
+                    modifier = Modifier.fillMaxWidth(),
                 )
             },
             confirmButton = {
@@ -155,13 +152,13 @@ private fun CategoryList(
     onEdit: (CategoryEntity) -> Unit,
     onRemove: (CategoryEntity) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         categories.forEach { category ->
             PlannerCard(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                 ) {
                     Text(category.name, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))

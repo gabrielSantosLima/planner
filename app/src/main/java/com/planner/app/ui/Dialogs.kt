@@ -2,16 +2,13 @@ package com.planner.app.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -27,7 +24,6 @@ import com.planner.app.data.BillEntity
 import com.planner.app.data.CategoryEntity
 import com.planner.app.data.NotificationDraftEntity
 import com.planner.app.data.TransactionEntity
-import com.planner.app.domain.BillStatus
 import com.planner.app.domain.DateUtils
 import com.planner.app.domain.Frequency
 import com.planner.app.domain.MoneyFormat
@@ -40,24 +36,24 @@ fun TransactionDialog(
     onDismiss: () -> Unit,
     onSave: (type: String, amountCents: Long, date: Long, description: String, categoryId: Long?) -> Unit,
     onDelete: (() -> Unit)? = null,
+    initialType: String = TxType.EXPENSE,
 ) {
-    var type by remember(existing) { mutableStateOf(existing?.type ?: TxType.EXPENSE) }
+    var type by remember(existing, initialType) { mutableStateOf(existing?.type ?: initialType) }
     var amountText by remember(existing) {
         mutableStateOf(existing?.amountCents?.let { MoneyFormat.formatInput(it) } ?: "")
     }
     var description by remember(existing) { mutableStateOf(existing?.description ?: "") }
-    var dateText by remember(existing) {
-        mutableStateOf(DateUtils.format(existing?.date ?: DateUtils.today()))
-    }
+    var dateEpochDay by remember(existing) { mutableStateOf(existing?.date ?: DateUtils.today()) }
     val typedCategories = categories.filter { it.type == type }
     var categoryId by remember(existing, type) {
-        mutableStateOf(existing?.categoryId?.takeIf { id -> categories.any { it.id == id && it.type == type } }
-            ?: typedCategories.firstOrNull()?.id)
+        mutableStateOf(
+            existing?.categoryId?.takeIf { id -> categories.any { it.id == id && it.type == type } }
+                ?: typedCategories.firstOrNull()?.id,
+        )
     }
     var error by remember { mutableStateOf<String?>(null) }
     val errorAmount = stringResource(R.string.error_amount_positive)
     val errorDescription = stringResource(R.string.error_description_required)
-    val errorDate = stringResource(R.string.error_invalid_date)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -67,9 +63,12 @@ fun TransactionDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     PillChip(stringResource(R.string.expense), type == TxType.EXPENSE, {
                         type = TxType.EXPENSE
                         categoryId = categories.firstOrNull { it.type == TxType.EXPENSE }?.id
@@ -79,25 +78,22 @@ fun TransactionDialog(
                         categoryId = categories.firstOrNull { it.type == TxType.INCOME }?.id
                     })
                 }
-                OutlinedTextField(
+                PlannerTextField(
                     value = amountText,
                     onValueChange = { amountText = it },
-                    label = { Text(stringResource(R.string.amount_brl)) },
-                    singleLine = true,
+                    label = stringResource(R.string.amount_brl),
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedTextField(
+                PlannerTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text(stringResource(R.string.description)) },
-                    singleLine = true,
+                    label = stringResource(R.string.description),
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedTextField(
-                    value = dateText,
-                    onValueChange = { dateText = it },
-                    label = { Text(stringResource(R.string.date_format_label)) },
-                    singleLine = true,
+                PlannerDateField(
+                    label = stringResource(R.string.date_format_label),
+                    epochDay = dateEpochDay,
+                    onChange = { dateEpochDay = it ?: dateEpochDay },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 CategoryPicker(
@@ -120,15 +116,13 @@ fun TransactionDialog(
         confirmButton = {
             TextButton(onClick = {
                 val cents = MoneyFormat.parseToCents(amountText)
-                val date = DateUtils.parse(dateText)
                 error = when {
                     cents == null || cents <= 0 -> errorAmount
                     description.isBlank() -> errorDescription
-                    date == null -> errorDate
                     else -> null
                 }
                 if (error == null) {
-                    onSave(type, cents!!, date!!, description.trim(), categoryId)
+                    onSave(type, cents!!, dateEpochDay, description.trim(), categoryId)
                 }
             }) { Text(stringResource(R.string.save)) }
         },
@@ -138,6 +132,7 @@ fun TransactionDialog(
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BillDialog(
     existing: BillEntity?,
@@ -160,20 +155,17 @@ fun BillDialog(
     var amountText by remember(existing) {
         mutableStateOf(existing?.amountCents?.let { MoneyFormat.formatInput(it) } ?: "")
     }
-    var dueText by remember(existing) {
-        mutableStateOf(DateUtils.format(existing?.dueDate ?: DateUtils.today()))
-    }
-    var kind by remember { mutableStateOf("ONE_OFF") } // ONE_OFF | RECURRING | INSTALLMENT
+    var dueDateEpochDay by remember(existing) { mutableStateOf(existing?.dueDate ?: DateUtils.today()) }
+    var kind by remember { mutableStateOf("ONE_OFF") }
     var frequency by remember { mutableStateOf(Frequency.MONTHLY) }
     var installmentText by remember { mutableStateOf("3") }
-    var endDateText by remember { mutableStateOf("") }
+    var endDateEpochDay by remember { mutableStateOf<Long?>(null) }
     var categoryId by remember(existing) {
         mutableStateOf(existing?.categoryId ?: categories.firstOrNull()?.id)
     }
     var error by remember { mutableStateOf<String?>(null) }
     val errorAmount = stringResource(R.string.error_amount_positive)
     val errorDescription = stringResource(R.string.error_description_required)
-    val errorDate = stringResource(R.string.error_invalid_date)
     val errorCount = stringResource(R.string.error_invalid_installments)
 
     AlertDialog(
@@ -184,34 +176,34 @@ fun BillDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 if (existing == null) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         PillChip(stringResource(R.string.one_off), kind == "ONE_OFF", { kind = "ONE_OFF" })
                         PillChip(stringResource(R.string.recurring), kind == "RECURRING", { kind = "RECURRING" })
                         PillChip(stringResource(R.string.installments), kind == "INSTALLMENT", { kind = "INSTALLMENT" })
                     }
                 }
-                OutlinedTextField(
+                PlannerTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text(stringResource(R.string.description)) },
-                    singleLine = true,
+                    label = stringResource(R.string.description),
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedTextField(
+                PlannerTextField(
                     value = amountText,
                     onValueChange = { amountText = it },
-                    label = { Text(stringResource(if (kind == "INSTALLMENT") R.string.total_amount_brl else R.string.amount_brl)) },
-                    singleLine = true,
+                    label = stringResource(if (kind == "INSTALLMENT") R.string.total_amount_brl else R.string.amount_brl),
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedTextField(
-                    value = dueText,
-                    onValueChange = { dueText = it },
-                    label = { Text(stringResource(if (kind == "INSTALLMENT") R.string.first_due_date else R.string.due_date_format)) },
-                    singleLine = true,
+                PlannerDateField(
+                    label = stringResource(if (kind == "INSTALLMENT") R.string.first_due_date else R.string.due_date_format),
+                    epochDay = dueDateEpochDay,
+                    onChange = { dueDateEpochDay = it ?: dueDateEpochDay },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 CategoryPicker(
@@ -222,25 +214,27 @@ fun BillDialog(
                     modifier = Modifier.fillMaxWidth(),
                 )
                 if (existing == null && kind == "RECURRING") {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         PillChip(stringResource(R.string.weekly), frequency == Frequency.WEEKLY, { frequency = Frequency.WEEKLY })
                         PillChip(stringResource(R.string.monthly), frequency == Frequency.MONTHLY, { frequency = Frequency.MONTHLY })
                         PillChip(stringResource(R.string.yearly), frequency == Frequency.YEARLY, { frequency = Frequency.YEARLY })
                     }
-                    OutlinedTextField(
-                        value = endDateText,
-                        onValueChange = { endDateText = it },
-                        label = { Text(stringResource(R.string.optional_end_date)) },
-                        singleLine = true,
+                    PlannerDateField(
+                        label = stringResource(R.string.optional_end_date),
+                        epochDay = endDateEpochDay,
+                        onChange = { endDateEpochDay = it },
+                        optional = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
                 if (existing == null && kind == "INSTALLMENT") {
-                    OutlinedTextField(
+                    PlannerTextField(
                         value = installmentText,
                         onValueChange = { installmentText = it },
-                        label = { Text(stringResource(R.string.installment_count)) },
-                        singleLine = true,
+                        label = stringResource(R.string.installment_count),
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -257,25 +251,21 @@ fun BillDialog(
         confirmButton = {
             TextButton(onClick = {
                 val cents = MoneyFormat.parseToCents(amountText)
-                val date = DateUtils.parse(dueText)
                 val count = installmentText.toIntOrNull()
-                val endDate = if (endDateText.isBlank()) null else DateUtils.parse(endDateText)
                 error = when {
                     cents == null || cents <= 0 -> errorAmount
                     description.isBlank() -> errorDescription
-                    date == null -> errorDate
                     existing == null && kind == "INSTALLMENT" && (count == null || count < 2 || count > 36) -> errorCount
-                    existing == null && kind == "RECURRING" && endDateText.isNotBlank() && endDate == null -> errorDate
                     else -> null
                 }
                 if (error == null) {
                     if (existing != null) {
-                        onSaveExisting(description.trim(), cents!!, date!!, categoryId)
+                        onSaveExisting(description.trim(), cents!!, dueDateEpochDay, categoryId)
                     } else {
                         onSaveNew(
                             description.trim(),
                             cents!!,
-                            date!!,
+                            dueDateEpochDay,
                             categoryId,
                             when (kind) {
                                 "RECURRING" -> frequency
@@ -283,7 +273,7 @@ fun BillDialog(
                                 else -> Frequency.NONE
                             },
                             1,
-                            if (kind == "RECURRING") endDate else null,
+                            if (kind == "RECURRING") endDateEpochDay else null,
                             if (kind == "INSTALLMENT") count else null,
                         )
                     }
@@ -302,25 +292,23 @@ fun DraftEditDialog(
     categories: List<CategoryEntity>,
     onDismiss: () -> Unit,
     onSave: (type: String, amountCents: Long, date: Long, description: String, categoryId: Long?) -> Unit,
-    onConfirm: () -> Unit,
 ) {
     var type by remember(draft) { mutableStateOf(draft.type ?: TxType.EXPENSE) }
     var amountText by remember(draft) {
         mutableStateOf(draft.amountCents?.let { MoneyFormat.formatInput(it) } ?: "")
     }
     var description by remember(draft) { mutableStateOf(draft.description ?: "") }
-    var dateText by remember(draft) {
-        mutableStateOf(DateUtils.format(draft.date ?: DateUtils.today()))
-    }
+    var dateEpochDay by remember(draft) { mutableStateOf(draft.date ?: DateUtils.today()) }
     val typedCategories = categories.filter { it.type == type }
     var categoryId by remember(draft, type) {
-        mutableStateOf(draft.suggestedCategoryId?.takeIf { id -> categories.any { it.id == id && it.type == type } }
-            ?: typedCategories.firstOrNull()?.id)
+        mutableStateOf(
+            draft.suggestedCategoryId?.takeIf { id -> categories.any { it.id == id && it.type == type } }
+                ?: typedCategories.firstOrNull()?.id,
+        )
     }
     var error by remember { mutableStateOf<String?>(null) }
     val errorAmount = stringResource(R.string.error_amount_positive)
     val errorDescription = stringResource(R.string.error_description_required)
-    val errorDate = stringResource(R.string.error_invalid_date)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -330,9 +318,12 @@ fun DraftEditDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     PillChip(stringResource(R.string.expense), type == TxType.EXPENSE, {
                         type = TxType.EXPENSE
                         categoryId = categories.firstOrNull { it.type == TxType.EXPENSE }?.id
@@ -342,25 +333,22 @@ fun DraftEditDialog(
                         categoryId = categories.firstOrNull { it.type == TxType.INCOME }?.id
                     })
                 }
-                OutlinedTextField(
+                PlannerTextField(
                     value = amountText,
                     onValueChange = { amountText = it },
-                    label = { Text(stringResource(R.string.amount_brl)) },
-                    singleLine = true,
+                    label = stringResource(R.string.amount_brl),
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedTextField(
+                PlannerTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text(stringResource(R.string.description)) },
-                    singleLine = true,
+                    label = stringResource(R.string.description),
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedTextField(
-                    value = dateText,
-                    onValueChange = { dateText = it },
-                    label = { Text(stringResource(R.string.date_format_label)) },
-                    singleLine = true,
+                PlannerDateField(
+                    label = stringResource(R.string.date_format_label),
+                    epochDay = dateEpochDay,
+                    onChange = { dateEpochDay = it ?: dateEpochDay },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 CategoryPicker(
@@ -376,21 +364,17 @@ fun DraftEditDialog(
             }
         },
         confirmButton = {
-            Row {
-                TextButton(onClick = {
-                    val cents = MoneyFormat.parseToCents(amountText)
-                    val date = DateUtils.parse(dateText)
-                    error = when {
-                        cents == null || cents <= 0 -> errorAmount
-                        description.isBlank() -> errorDescription
-                        date == null -> errorDate
-                        else -> null
-                    }
-                    if (error == null) {
-                        onSave(type, cents!!, date!!, description.trim(), categoryId)
-                    }
-                }) { Text(stringResource(R.string.save_and_confirm)) }
-            }
+            TextButton(onClick = {
+                val cents = MoneyFormat.parseToCents(amountText)
+                error = when {
+                    cents == null || cents <= 0 -> errorAmount
+                    description.isBlank() -> errorDescription
+                    else -> null
+                }
+                if (error == null) {
+                    onSave(type, cents!!, dateEpochDay, description.trim(), categoryId)
+                }
+            }) { Text(stringResource(R.string.save_and_confirm)) }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }

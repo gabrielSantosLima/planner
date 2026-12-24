@@ -20,10 +20,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.ArrowDownward
 import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -40,13 +40,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.planner.app.R
 import com.planner.app.data.BillEntity
@@ -57,9 +58,6 @@ import com.planner.app.domain.DateUtils
 import com.planner.app.domain.MoneyFormat
 import com.planner.app.domain.TxType
 import androidx.core.app.NotificationManagerCompat
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.AlertDialog
 
 @Composable
 fun DashboardScreen(
@@ -87,13 +85,17 @@ fun DashboardScreen(
     val pendingBills = bills.filter { it.status == BillStatus.PENDING }
     val overdue = pendingBills.filter { it.dueDate < today }
     val upcoming = pendingBills.filter { it.dueDate in today..DateUtils.addDays(today, 30) }.sortedBy { it.dueDate }
-    val categoryTotals = monthTransactions
+    val allCategoryTotals = monthTransactions
         .filter { it.type == TxType.EXPENSE }
         .groupBy { it.categoryId }
         .mapValues { entry -> entry.value.sumOf { it.amountCents } }
         .entries
         .sortedByDescending { it.value }
-        .take(5)
+    val categoryTotals = buildList {
+        addAll(allCategoryTotals.take(4))
+        val rest = allCategoryTotals.drop(4).sumOf { it.value }
+        if (rest > 0L) add(java.util.AbstractMap.SimpleEntry<Long?, Long>(-1L, rest))
+    }
     val categoryMap = categories.associateBy { it.id }
     val maxCategory = categoryTotals.maxOfOrNull { it.value } ?: 1L
 
@@ -114,13 +116,10 @@ fun DashboardScreen(
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
-            ScreenHeader(
-                title = stringResource(R.string.nav_home),
-                subtitle = stringResource(R.string.dashboard_subtitle),
-            )
+            ScreenHeader(title = stringResource(R.string.nav_home))
         }
         if (!listenerEnabled) {
             item {
@@ -134,9 +133,9 @@ fun DashboardScreen(
                             stringResource(R.string.listener_disabled_body),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 4.dp),
+                            modifier = Modifier.padding(top = 6.dp),
                         )
-                        Spacer(Modifier.height(8.dp))
+                        Spacer(Modifier.height(10.dp))
                         PillButton(
                             text = stringResource(R.string.enable_notifications),
                             onClick = { openNotificationListenerSettings(context) },
@@ -156,8 +155,11 @@ fun DashboardScreen(
                     )
                     Text(
                         MoneyFormat.format(balance),
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.headlineLarge.copy(
+                            fontSize = 36.sp,
+                            fontWeight = FontWeight.Light,
+                            fontFeatureSettings = "tnum",
+                        ),
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.padding(top = 4.dp),
                     )
@@ -165,7 +167,7 @@ fun DashboardScreen(
                         stringResource(R.string.initial_balance_hint, MoneyFormat.format(current.initialBalanceCents)),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 2.dp),
+                        modifier = Modifier.padding(top = 4.dp),
                     )
                 }
             }
@@ -193,7 +195,7 @@ fun DashboardScreen(
                     },
                 )
                 QuickAction(
-                    icon = Icons.Outlined.ReceiptLong,
+                    icon = Icons.AutoMirrored.Outlined.ReceiptLong,
                     label = stringResource(R.string.quick_bills),
                     onClick = onOpenBills,
                 )
@@ -240,6 +242,7 @@ fun DashboardScreen(
         if (overdue.isNotEmpty()) {
             item {
                 Surface(
+                    onClick = onOpenBills,
                     shape = RoundedCornerShape(16.dp),
                     color = colors.danger.copy(alpha = 0.10f),
                     modifier = Modifier.fillMaxWidth(),
@@ -292,7 +295,11 @@ fun DashboardScreen(
                             modifier = Modifier.padding(bottom = 10.dp),
                         )
                         categoryTotals.forEach { (categoryId, total) ->
-                            val name = categoryMap[categoryId]?.name ?: stringResource(R.string.uncategorized)
+                            val name = if (categoryId == -1L) {
+                                stringResource(R.string.other_category)
+                            } else {
+                                categoryMap[categoryId]?.name ?: stringResource(R.string.uncategorized)
+                            }
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -391,6 +398,7 @@ fun DashboardScreen(
                 viewModel.addTransaction(type, amount, date, description, categoryId)
                 showNewTransaction = false
             },
+            initialType = newTransactionType,
         )
     }
 }
@@ -428,7 +436,7 @@ private fun QuickAction(
             label,
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 5.dp),
+            modifier = Modifier.padding(top = 7.dp),
             maxLines = 1,
         )
     }

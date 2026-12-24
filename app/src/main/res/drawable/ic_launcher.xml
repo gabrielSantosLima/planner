@@ -6,12 +6,12 @@
     android:viewportHeight="64">
     <path
         android:fillColor="#5B21B6"
-        android:pathData="M12,0h40a12,12 0,0 1,12 12v40a12,12 0,0 1,-12 12h-40a12,12 0,0 1,-12 -12v-40a12,12 0,0 1,12 -12z" />
+        android:pathData="M14,0h36a14,14 0,0 1,14 14v36a14,14 0,0 1,-14 14h-36a14,14 0,0 1,-14 -14v-36a14,14 0,0 1,14 -14z" />
     <group
-        android:scaleX="0.0404"
-        android:scaleY="0.0404"
-        android:translateX="20"
-        android:translateY="20">
+        android:scaleX="0.05116279069767442"
+        android:scaleY="0.05116279069767442"
+        android:translateX="6.4186046512"
+        android:translateY="6.4186046512">
         <path
             android:fillColor="#FFFFFF"
             android:fillType="evenOdd"

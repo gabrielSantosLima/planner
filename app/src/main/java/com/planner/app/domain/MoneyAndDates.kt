@@ -1,8 +1,10 @@
 package com.planner.app.domain
 
 import java.text.NumberFormat
+import java.time.Instant
 import java.time.LocalDate
 import java.time.YearMonth
+import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.min
@@ -64,6 +66,12 @@ object DateUtils {
     fun format(epochDay: Long): String = LocalDate.ofEpochDay(epochDay).format(brFormatter)
 
     fun formatShort(epochDay: Long): String = LocalDate.ofEpochDay(epochDay).format(brShortFormatter)
+
+    fun toUtcMillis(epochDay: Long): Long =
+        LocalDate.ofEpochDay(epochDay).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+
+    fun fromUtcMillis(millis: Long): Long =
+        Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate().toEpochDay()
 
     fun parse(text: String?): Long? {
         val raw = text?.trim().orEmpty()

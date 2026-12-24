@@ -10,6 +10,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.biometric.BiometricManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,10 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -34,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -42,12 +40,14 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.planner.app.R
 import com.planner.app.domain.MoneyFormat
-import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
     viewModel: PlannerViewModel,
@@ -104,21 +104,19 @@ fun SettingsScreen(
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
-            ScreenHeader(
-                title = stringResource(R.string.nav_settings),
-                subtitle = stringResource(R.string.settings_subtitle),
-            )
+            ScreenHeader(title = stringResource(R.string.nav_settings))
         }
         item {
             PlannerCard(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp)) {
+                Column(Modifier.padding(18.dp)) {
                     Text(stringResource(R.string.appearance), style = MaterialTheme.typography.titleMedium)
-                    Row(
-                        modifier = Modifier.padding(top = 10.dp),
+                    FlowRow(
+                        modifier = Modifier.padding(top = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         PillChip(stringResource(R.string.theme_system), current.themeMode == "SYSTEM", { viewModel.setTheme("SYSTEM") })
                         PillChip(stringResource(R.string.theme_light), current.themeMode == "LIGHT", { viewModel.setTheme("LIGHT") })
@@ -129,20 +127,21 @@ fun SettingsScreen(
         }
         item {
             PlannerCard(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp)) {
+                Column(Modifier.padding(18.dp)) {
                     Text(stringResource(R.string.finance), style = MaterialTheme.typography.titleMedium)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 10.dp),
+                            .padding(top = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(Modifier.weight(1f)) {
-                            Text(stringResource(R.string.initial_balance), style = MaterialTheme.typography.bodyMedium)
+                            Text(stringResource(R.string.initial_balance), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(
                                 MoneyFormat.format(current.initialBalanceCents),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(top = 4.dp),
                             )
                         }
                         PillButton(
@@ -156,57 +155,62 @@ fun SettingsScreen(
         }
         item {
             PlannerCard(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp)) {
+                Column(Modifier.padding(18.dp)) {
                     Text(stringResource(R.string.notifications_section), style = MaterialTheme.typography.titleMedium)
                     Text(
                         if (listenerEnabled) stringResource(R.string.listener_enabled) else stringResource(R.string.listener_disabled),
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodySmall,
                         color = if (listenerEnabled) colors.income else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 6.dp),
+                        modifier = Modifier.padding(top = 8.dp),
                     )
                     if (!listenerEnabled) {
-                        Spacer(Modifier.height(8.dp))
+                        Spacer(Modifier.height(12.dp))
                         PillButton(
                             text = stringResource(R.string.enable_notifications),
                             onClick = { openNotificationListenerSettings(context) },
                             filled = false,
                         )
                     }
-                    Spacer(Modifier.height(10.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(stringResource(R.string.reminder_day_before), style = MaterialTheme.typography.bodyMedium)
+                    Column(modifier = Modifier.padding(top = 12.dp)) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(stringResource(R.string.reminder_day_before), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                            PlannerSwitch(
+                                checked = current.remindDayBefore,
+                                onCheckedChange = { viewModel.setReminders(it, current.remindDueDay, current.remindOverdue) },
+                            )
                         }
-                        Switch(
-                            checked = current.remindDayBefore,
-                            onCheckedChange = { viewModel.setReminders(it, current.remindDueDay, current.remindOverdue) },
-                        )
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(stringResource(R.string.reminder_due_day), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                        Switch(
-                            checked = current.remindDueDay,
-                            onCheckedChange = { viewModel.setReminders(current.remindDayBefore, it, current.remindOverdue) },
-                        )
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(stringResource(R.string.reminder_overdue), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                        Switch(
-                            checked = current.remindOverdue,
-                            onCheckedChange = { viewModel.setReminders(current.remindDayBefore, current.remindDueDay, it) },
-                        )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(stringResource(R.string.reminder_due_day), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                            PlannerSwitch(
+                                checked = current.remindDueDay,
+                                onCheckedChange = { viewModel.setReminders(current.remindDayBefore, it, current.remindOverdue) },
+                            )
+                        }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(stringResource(R.string.reminder_overdue), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                            PlannerSwitch(
+                                checked = current.remindOverdue,
+                                onCheckedChange = { viewModel.setReminders(current.remindDayBefore, current.remindDueDay, it) },
+                            )
+                        }
                     }
                     if (!notificationsGranted) {
-                        Spacer(Modifier.height(8.dp))
+                        Spacer(Modifier.height(12.dp))
                         PillButton(
                             text = stringResource(R.string.allow_notifications),
                             onClick = { notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) },
@@ -218,22 +222,23 @@ fun SettingsScreen(
         }
         item {
             PlannerCard(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp)) {
+                Column(Modifier.padding(18.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(stringResource(R.string.ai_section), style = MaterialTheme.typography.titleMedium)
                             Text(
                                 when {
                                     current.aiEnabled && current.aiLastError == "KEY_INVALID" -> stringResource(R.string.ai_key_invalid_status)
+                                    current.aiEnabled && pendingAi.isNotEmpty() -> stringResource(R.string.ai_enabled_pending_status, pendingAi.size)
                                     current.aiEnabled -> stringResource(R.string.ai_enabled_status)
                                     else -> stringResource(R.string.ai_disabled_status)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = if (current.aiEnabled && current.aiLastError != "KEY_INVALID") colors.income else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(top = 2.dp),
+                                modifier = Modifier.padding(top = 4.dp),
                             )
                         }
-                        Switch(
+                        PlannerSwitch(
                             checked = current.aiEnabled,
                             onCheckedChange = { enabled ->
                                 if (enabled) {
@@ -248,35 +253,37 @@ fun SettingsScreen(
                         stringResource(R.string.ai_model_label, current.aiModel),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 8.dp),
+                        modifier = Modifier.padding(top = 10.dp),
                     )
                     Text(
                         stringResource(R.string.ai_usage, current.aiRequestsCount),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 2.dp),
                     )
                     if (current.aiLastError != null && current.aiLastError != "KEY_INVALID") {
                         Text(
                             stringResource(R.string.ai_last_error, current.aiLastError),
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.warning,
+                            modifier = Modifier.padding(top = 4.dp),
                         )
                     }
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(14.dp))
                     Text(stringResource(R.string.api_key_section), style = MaterialTheme.typography.labelLarge)
-                    OutlinedTextField(
+                    PlannerTextField(
                         value = keyInput,
                         onValueChange = { keyInput = it },
-                        label = { Text(stringResource(R.string.api_key_label)) },
-                        singleLine = true,
+                        label = stringResource(R.string.api_key_label),
                         visualTransformation = PasswordVisualTransformation(),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 6.dp),
+                            .padding(top = 8.dp),
                     )
-                    Row(
-                        modifier = Modifier.padding(top = 6.dp),
+                    FlowRow(
+                        modifier = Modifier.padding(top = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         PillButton(text = stringResource(R.string.save_key), onClick = { viewModel.saveApiKey(keyInput) }, filled = false)
                         PillButton(text = stringResource(R.string.test_key), onClick = { viewModel.testApiKey(keyInput) }, filled = false)
@@ -290,14 +297,14 @@ fun SettingsScreen(
                             it,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(top = 6.dp),
+                            modifier = Modifier.padding(top = 8.dp),
                         )
                     }
                     if (pendingAi.isNotEmpty()) {
-                        Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(12.dp))
                         PendingAiCard(pendingAi, viewModel)
                     }
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(12.dp))
                     PillButton(
                         text = stringResource(R.string.review_drafts_title) + " (${drafts.size})",
                         onClick = onOpenDrafts,
@@ -308,7 +315,7 @@ fun SettingsScreen(
         }
         item {
             PlannerCard(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp)) {
+                Column(Modifier.padding(18.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(stringResource(R.string.app_lock), style = MaterialTheme.typography.titleMedium)
@@ -316,9 +323,10 @@ fun SettingsScreen(
                                 stringResource(R.string.app_lock_hint),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 4.dp),
                             )
                         }
-                        Switch(
+                        PlannerSwitch(
                             checked = current.appLockEnabled,
                             enabled = canUseLock || current.appLockEnabled,
                             onCheckedChange = { enabled ->
@@ -335,7 +343,7 @@ fun SettingsScreen(
                             stringResource(R.string.no_biometric_available),
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.warning,
-                            modifier = Modifier.padding(top = 6.dp),
+                            modifier = Modifier.padding(top = 8.dp),
                         )
                     }
                 }
@@ -343,33 +351,31 @@ fun SettingsScreen(
         }
         item {
             PlannerCard(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp)) {
+                Column(Modifier.padding(18.dp)) {
                     Text(stringResource(R.string.categories), style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        stringResource(R.string.categories_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
-                    )
+                    Spacer(Modifier.height(12.dp))
                     PillButton(text = stringResource(R.string.manage_categories), onClick = onOpenCategories, filled = false)
                 }
             }
         }
         item {
             PlannerCard(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp)) {
+                Column(Modifier.padding(18.dp)) {
                     Text(stringResource(R.string.backup_section), style = MaterialTheme.typography.titleMedium)
                     Text(
                         stringResource(R.string.backup_warning),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
+                        modifier = Modifier.padding(top = 6.dp, bottom = 12.dp),
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         PillButton(
                             text = stringResource(R.string.export_backup),
                             onClick = {
-                                val stamp = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmm"))
+                                val stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmm"))
                                 exportLauncher.launch("planner-backup-$stamp.sqlite")
                             },
                             filled = false,
@@ -394,11 +400,11 @@ fun SettingsScreen(
             onDismissRequest = { showBalanceDialog = false },
             title = { Text(stringResource(R.string.initial_balance)) },
             text = {
-                OutlinedTextField(
+                PlannerTextField(
                     value = balanceText,
                     onValueChange = { balanceText = it },
-                    label = { Text(stringResource(R.string.amount_brl)) },
-                    singleLine = true,
+                    label = stringResource(R.string.amount_brl),
+                    modifier = Modifier.fillMaxWidth(),
                 )
             },
             confirmButton = {
@@ -418,19 +424,22 @@ fun SettingsScreen(
             onDismissRequest = { showAiSetup = false },
             title = { Text(stringResource(R.string.ai_consent_title)) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(stringResource(R.string.ai_consent_body), style = MaterialTheme.typography.bodySmall)
-                    OutlinedTextField(
+                    PlannerTextField(
                         value = keyInput,
                         onValueChange = { keyInput = it },
-                        label = { Text(stringResource(R.string.api_key_label)) },
-                        singleLine = true,
+                        label = stringResource(R.string.api_key_label),
                         visualTransformation = PasswordVisualTransformation(),
                         modifier = Modifier.fillMaxWidth(),
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = aiConsentChecked, onCheckedChange = { aiConsentChecked = it })
-                        Text(stringResource(R.string.ai_consent_checkbox), style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            stringResource(R.string.ai_consent_checkbox),
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(start = 4.dp),
+                        )
                     }
                 }
             },

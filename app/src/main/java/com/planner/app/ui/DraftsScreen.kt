@@ -2,6 +2,8 @@ package com.planner.app.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,12 +41,11 @@ fun DraftsScreen(viewModel: PlannerViewModel, onBack: () -> Unit) {
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
             ScreenHeader(
                 title = stringResource(R.string.review_drafts_title),
-                subtitle = stringResource(R.string.drafts_subtitle),
                 trailing = {
                     TextButton(onClick = onBack) { Text(stringResource(R.string.back)) }
                 },
@@ -70,6 +71,8 @@ fun DraftsScreen(viewModel: PlannerViewModel, onBack: () -> Unit) {
             items(drafts, key = { it.id }) { draft ->
                 val providerLabel = if (draft.extractorProvider == Provider.DEEPSEEK) {
                     stringResource(R.string.provider_deepseek)
+                } else if (draft.fallbackReason != null) {
+                    stringResource(R.string.provider_rules_fallback)
                 } else {
                     stringResource(R.string.provider_rules)
                 }
@@ -82,7 +85,7 @@ fun DraftsScreen(viewModel: PlannerViewModel, onBack: () -> Unit) {
                             Text(
                                 (draft.appLabel ?: draft.packageName) + " · " + providerLabel,
                                 style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             Text(
                                 DateUtils.formatShort(localDateFromMillis(draft.capturedAt)),
@@ -116,15 +119,16 @@ fun DraftsScreen(viewModel: PlannerViewModel, onBack: () -> Unit) {
                             modifier = Modifier.padding(top = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
+                            val draftAmount = draft.amountCents
                             PillButton(
                                 text = stringResource(R.string.confirm),
+                                enabled = draftAmount != null && draftAmount > 0,
                                 onClick = {
-                                    val amount = draft.amountCents
-                                    if (amount != null && amount > 0) {
+                                    if (draftAmount != null && draftAmount > 0) {
                                         viewModel.confirmDraft(
                                             draft.id,
                                             draft.type ?: TxType.EXPENSE,
-                                            amount,
+                                            draftAmount,
                                             draft.date ?: DateUtils.today(),
                                             draft.description ?: draft.title ?: draft.bodyText.take(80),
                                             draft.suggestedCategoryId,
@@ -155,15 +159,14 @@ fun DraftsScreen(viewModel: PlannerViewModel, onBack: () -> Unit) {
             categories = categories,
             onDismiss = { editing = null },
             onSave = { type, amount, date, description, categoryId ->
-                viewModel.updateDraft(draft.id, type, amount, date, description, categoryId)
                 viewModel.confirmDraft(draft.id, type, amount, date, description, categoryId)
                 editing = null
             },
-            onConfirm = { editing = null },
         )
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PendingAiCard(pendingAi: List<NotificationPendingEntity>, viewModel: PlannerViewModel) {
     PlannerCard(modifier = Modifier.fillMaxWidth()) {
@@ -178,9 +181,10 @@ fun PendingAiCard(pendingAi: List<NotificationPendingEntity>, viewModel: Planner
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp),
             )
-            Row(
-                modifier = Modifier.padding(top = 8.dp),
+            FlowRow(
+                modifier = Modifier.padding(top = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 PillButton(
                     text = stringResource(R.string.retry_now),
