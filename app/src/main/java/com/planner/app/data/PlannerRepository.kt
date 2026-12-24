@@ -26,6 +26,8 @@ import com.planner.app.domain.TxType
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
@@ -48,6 +50,7 @@ class PlannerRepository @Inject constructor(
     private val pendingDao = db.notificationPendingDao()
     private val dedupDao = db.notificationDedupDao()
     private val reminderLogDao = db.reminderLogDao()
+    private val backupMutex = Mutex()
 
     fun observeCategories(): Flow<List<CategoryEntity>> = categoryDao.observeActive()
     fun observeAllCategories(): Flow<List<CategoryEntity>> = categoryDao.observeAll()
@@ -343,10 +346,20 @@ class PlannerRepository @Inject constructor(
         db.withTransaction {
             val bill = billDao.getById(billId) ?: return@withTransaction
             reminderLogDao.deleteForBill(bill.id)
-            billDao.deleteById(bill.id)
-            val seriesId = bill.seriesId
-            if (seriesId != null && billDao.getBySeries(seriesId).isEmpty()) {
-                billSeriesDao.deleteById(seriesId)
+            val series = bill.seriesId?.let { billSeriesDao.getById(it) }
+            if (series != null && series.kind == SeriesKind.RECURRING && bill.status == BillStatus.PENDING) {
+                // Deleting the pending occurrence of a recurring series ends that series,
+                // while paid history stays as transactions.
+                val pending = billDao.getBySeries(series.id).filter { it.status == BillStatus.PENDING }
+                pending.forEach { reminderLogDao.deleteForBill(it.id) }
+                billDao.deletePendingBySeries(series.id)
+                billSeriesDao.deleteById(series.id)
+            } else {
+                billDao.deleteById(bill.id)
+                val seriesId = bill.seriesId
+                if (seriesId != null && billDao.getBySeries(seriesId).isEmpty()) {
+                    billSeriesDao.deleteById(seriesId)
+                }
             }
         }
     }
@@ -468,6 +481,7 @@ class PlannerRepository @Inject constructor(
         categoryId: Long?,
     ) {
         val draft = draftDao.getById(draftId) ?: return
+        if (draft.status != DraftStatus.PENDING) return
         draftDao.update(
             draft.copy(
                 type = type,
@@ -552,34 +566,61 @@ class PlannerRepository @Inject constructor(
 
     // Backup / restore
     suspend fun exportBackup(uri: Uri) = withContext(Dispatchers.IO) {
-        db.openHelper.writableDatabase.query("PRAGMA wal_checkpoint(TRUNCATE)").use { cursor ->
-            if (cursor.moveToFirst()) Unit
+        backupMutex.withLock {
+            db.openHelper.writableDatabase.query("PRAGMA wal_checkpoint(TRUNCATE)").use { cursor ->
+                if (cursor.moveToFirst()) Unit
+            }
+            val dbFile = context.getDatabasePath(PlannerDatabase.NAME)
+            require(dbFile.exists()) { "database file not found" }
+            val temp = File(context.cacheDir, "export-${System.currentTimeMillis()}.sqlite")
+            try {
+                dbFile.inputStream().use { input -> temp.outputStream().use { output -> input.copyTo(output) } }
+                context.contentResolver.openOutputStream(uri)?.use { output ->
+                    temp.inputStream().use { input -> input.copyTo(output) }
+                } ?: error("cannot open output")
+            } finally {
+                temp.delete()
+            }
         }
-        val dbFile = context.getDatabasePath(PlannerDatabase.NAME)
-        require(dbFile.exists()) { "database file not found" }
-        context.contentResolver.openOutputStream(uri)?.use { output ->
-            dbFile.inputStream().use { input -> input.copyTo(output) }
-        } ?: error("cannot open output")
     }
 
     suspend fun importBackup(uri: Uri): Boolean = withContext(Dispatchers.IO) {
-        val temp = File(context.cacheDir, "import-${System.currentTimeMillis()}.sqlite")
-        try {
-            context.contentResolver.openInputStream(uri)?.use { input ->
-                temp.outputStream().use { output -> input.copyTo(output) }
-            } ?: return@withContext false
-            validateSqlite(temp) || return@withContext false
+        backupMutex.withLock {
+            val stamp = System.currentTimeMillis()
+            val temp = File(context.cacheDir, "import-$stamp.sqlite")
+            val safety = File(context.cacheDir, "safety-$stamp.sqlite")
             val dbFile = context.getDatabasePath(PlannerDatabase.NAME)
-            db.close()
-            File(dbFile.path + "-wal").delete()
-            File(dbFile.path + "-shm").delete()
-            temp.inputStream().use { input -> dbFile.outputStream().use { output -> input.copyTo(output) } }
-            resetAiAfterRestore(dbFile)
-            true
-        } catch (_: Exception) {
-            false
-        } finally {
-            temp.delete()
+            var replaced = false
+            try {
+                context.contentResolver.openInputStream(uri)?.use { input ->
+                    temp.outputStream().use { output -> input.copyTo(output) }
+                } ?: return@withLock false
+                if (!validateSqlite(temp)) return@withLock false
+                if (!resetAiOnFile(temp)) return@withLock false
+                if (dbFile.exists()) {
+                    db.openHelper.writableDatabase.query("PRAGMA wal_checkpoint(TRUNCATE)").use { it.moveToFirst() }
+                    dbFile.copyTo(safety, overwrite = true)
+                }
+                db.close()
+                File(dbFile.path + "-wal").delete()
+                File(dbFile.path + "-shm").delete()
+                temp.inputStream().use { input -> dbFile.outputStream().use { output -> input.copyTo(output) } }
+                replaced = true
+                secretStore.clear()
+                true
+            } catch (_: Exception) {
+                if (replaced && safety.exists()) {
+                    runCatching {
+                        File(dbFile.path + "-wal").delete()
+                        File(dbFile.path + "-shm").delete()
+                        safety.copyTo(dbFile, overwrite = true)
+                    }
+                }
+                false
+            } finally {
+                temp.delete()
+                safety.delete()
+            }
         }
     }
 
@@ -593,24 +634,46 @@ class PlannerRepository @Inject constructor(
                 if (c.moveToFirst()) c.getString(0) else null
             }
             if (integrity != "ok") return@use false
+            val version = db.rawQuery("PRAGMA user_version", null).use { c ->
+                if (c.moveToFirst()) c.getInt(0) else -1
+            }
+            if (version != SCHEMA_VERSION) return@use false
             val tables = mutableSetOf<String>()
             db.rawQuery("SELECT name FROM sqlite_master WHERE type='table'", null).use { c ->
                 while (c.moveToNext()) tables.add(c.getString(0))
             }
-            val required = listOf("categories", "transactions", "bill_series", "bills", "app_settings")
-            required.all { it in tables }
+            val required = listOf(
+                "categories",
+                "transactions",
+                "bill_series",
+                "bills",
+                "notification_drafts",
+                "notification_pending",
+                "notification_dedup",
+                "reminder_log",
+                "app_settings",
+            )
+            if (!required.all { it in tables }) return@use false
+            val draftColumns = mutableSetOf<String>()
+            db.rawQuery("PRAGMA table_info(notification_drafts)", null).use { c ->
+                while (c.moveToNext()) draftColumns.add(c.getString(1))
+            }
+            listOf("extractorProvider", "fallbackReason", "bodyText", "dedupHash").all { it in draftColumns }
         }
     }
 
-    private fun resetAiAfterRestore(dbFile: File) {
-        val sqlite = SQLiteDatabase.openDatabase(dbFile.absolutePath, null, SQLiteDatabase.OPEN_READWRITE)
-        sqlite.use { db ->
-            db.execSQL(
-                "UPDATE app_settings SET aiEnabled = 0, aiConsentAt = NULL, aiOnboardingAnswered = 0, " +
-                    "aiLastError = NULL, updatedAt = ${System.currentTimeMillis()} WHERE id = 1",
-            )
-            db.execSQL("DELETE FROM notification_pending")
-        }
+    private fun resetAiOnFile(file: File): Boolean {
+        return runCatching {
+            val sqlite = SQLiteDatabase.openDatabase(file.absolutePath, null, SQLiteDatabase.OPEN_READWRITE)
+            sqlite.use { db ->
+                db.execSQL(
+                    "UPDATE app_settings SET aiEnabled = 0, aiConsentAt = NULL, aiOnboardingAnswered = 0, " +
+                        "aiRequestsCount = 0, aiLastError = NULL, updatedAt = ${System.currentTimeMillis()} WHERE id = 1",
+                )
+                db.execSQL("DELETE FROM notification_pending")
+            }
+            true
+        }.getOrDefault(false)
     }
 
     private fun NotificationPendingEntity.toInput(epochDay: Long = DateUtils.today()): NotificationInput =
@@ -627,5 +690,6 @@ class PlannerRepository @Inject constructor(
 
     companion object {
         const val DEDUP_WINDOW_MS = 30L * 60 * 1000
+        const val SCHEMA_VERSION = 1
     }
 }

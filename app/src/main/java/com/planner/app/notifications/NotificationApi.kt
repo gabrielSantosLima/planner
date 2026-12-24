@@ -39,6 +39,7 @@ import com.planner.app.domain.NotificationInput
 import com.planner.app.domain.PendingState
 import com.planner.app.domain.Provider
 import com.planner.app.domain.RulesExtractor
+import com.planner.app.network.NetworkMonitor
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.assisted.Assisted
@@ -124,18 +125,25 @@ class NotificationProcessor @Inject constructor(
     private val secretStore: SecretStore,
     private val deepSeekClient: DeepSeekClient,
     private val scheduler: NotificationScheduler,
+    private val networkMonitor: NetworkMonitor,
 ) {
     suspend fun processNew(input: NotificationInput) {
         if (!NotificationFilter.isCandidate(input)) return
         val hash = NotificationHash.compute(input)
         val now = System.currentTimeMillis()
         if (repository.isDuplicate(hash, now)) return
-        repository.recordDedup(input, hash)
         val settings = repository.getSettings()
         val key = secretStore.loadApiKey()
         val rules = RulesExtractor.extract(input)
 
         if (settings.aiEnabled && settings.aiConsentAt != null && !key.isNullOrBlank()) {
+            if (!networkMonitor.isOnline()) {
+                repository.insertPending(input, hash, PendingState.WAITING, "OFFLINE")
+                repository.setAiError("OFFLINE")
+                scheduler.scheduleAiRetry(0L)
+                repository.recordDedup(input, hash)
+                return
+            }
             when (val result = deepSeekClient.extract(input, key, settings.aiModel)) {
                 is DeepSeekResult.Success -> {
                     if (result.extraction.kind != ExtractionKind.IGNORE) {
@@ -151,16 +159,20 @@ class NotificationProcessor @Inject constructor(
                     }
                     repository.incrementAiRequests()
                     repository.setAiError(null)
+                    repository.recordDedup(input, hash)
                 }
                 is DeepSeekResult.Failure -> {
                     if (result.authError) {
+                        val time = System.currentTimeMillis()
                         repository.insertPending(input, hash, PendingState.PAUSED_KEY_INVALID, result.reason)
+                        repository.pendingDaoPauseAll(time)
                         repository.setAiError("KEY_INVALID")
                     } else {
                         repository.insertPending(input, hash, PendingState.WAITING, result.reason)
                         repository.setAiError(result.reason)
                         scheduler.scheduleAiRetry(0L)
                     }
+                    repository.recordDedup(input, hash)
                 }
             }
             return
@@ -177,6 +189,7 @@ class NotificationProcessor @Inject constructor(
             rules.copy(provider = Provider.RULES, fallbackReason = reason),
             hash,
         )
+        repository.recordDedup(input, hash)
     }
 
     suspend fun processPending() {
@@ -192,9 +205,11 @@ class NotificationProcessor @Inject constructor(
             repository.drainPendingWithRules(reason)
             return
         }
+        if (!networkMonitor.isOnline()) return
         val now = System.currentTimeMillis()
         val due = repository.pendingDaoGetDue(now)
         for (item in due) {
+            if (!networkMonitor.isOnline()) return
             if (repository.draftExistsByHash(item.dedupHash)) {
                 repository.pendingDaoDelete(item.id)
                 continue
@@ -250,10 +265,15 @@ class NotificationProcessor @Inject constructor(
                             ),
                         )
                         repository.setAiError(result.reason)
-                        scheduler.scheduleAiRetry(delay)
                     }
                 }
             }
+        }
+        val waiting = repository.pendingDaoAll().filter { it.state == PendingState.WAITING }
+        if (waiting.isNotEmpty()) {
+            val earliest = waiting.minOf { it.nextRetryAt ?: 0L }
+            val delay = (earliest - System.currentTimeMillis()).coerceAtLeast(0L)
+            scheduler.scheduleAiRetry(delay)
         }
     }
 
@@ -359,8 +379,8 @@ class BillReminderWorker @AssistedInject constructor(
                 }
                 if (!enabled) continue
                 if (repository.reminderSent(bill.id, kind, today)) continue
-                postReminder(context, bill.id, bill.description, bill.amountCents, bill.dueDate, kind)
-                repository.markReminderSent(bill.id, kind, today)
+                val posted = postReminder(context, bill.id, bill.description, bill.amountCents, bill.dueDate, kind)
+                if (posted) repository.markReminderSent(bill.id, kind, today)
             }
             Result.success()
         } catch (_: Exception) {
@@ -375,18 +395,27 @@ class BillReminderWorker @AssistedInject constructor(
         amountCents: Long,
         dueDate: Long,
         kind: String,
-    ) {
+    ): Boolean {
         if (Build.VERSION.SDK_INT >= 33 &&
             context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
-        ) return
-        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
-        val title = when (kind) {
-            "OVERDUE" -> "Conta atrasada"
-            "DUE_DAY" -> "Conta vence hoje"
-            else -> "Conta vence amanhã"
+        ) return false
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return false
+        val titleRes = when (kind) {
+            "OVERDUE" -> R.string.reminder_title_overdue
+            "DUE_DAY" -> R.string.reminder_title_due_day
+            else -> R.string.reminder_title_day_before
         }
-        val text = "$description · ${com.planner.app.domain.MoneyFormat.format(amountCents)} · ${DateUtils.format(dueDate)}"
-        val intent = Intent(context, MainActivity::class.java)
+        val title = context.getString(titleRes)
+        val text = context.getString(
+            R.string.reminder_notification_text,
+            description,
+            com.planner.app.domain.MoneyFormat.format(amountCents),
+            DateUtils.format(dueDate),
+        )
+        val intent = Intent(context, MainActivity::class.java).apply {
+            putExtra(MainActivity.EXTRA_OPEN_TAB, 2)
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        }
         val pendingIntent = PendingIntent.getActivity(
             context,
             billId.toInt(),
@@ -394,17 +423,18 @@ class BillReminderWorker @AssistedInject constructor(
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_BILLS)
-            .setSmallIcon(R.drawable.ic_launcher)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(text)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .build()
-        try {
+        return try {
             NotificationManagerCompat.from(context).notify(billId.toInt(), notification)
+            true
         } catch (_: SecurityException) {
-            // Permission was revoked between check and notify.
+            false
         }
     }
 
@@ -434,10 +464,10 @@ fun createNotificationChannels(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)
         val channel = NotificationChannel(
             BillReminderWorker.CHANNEL_BILLS,
-            "Bill reminders",
+            context.getString(R.string.reminder_channel_name),
             NotificationManager.IMPORTANCE_DEFAULT,
         )
-        channel.description = "Reminders for upcoming and overdue bills"
+        channel.description = context.getString(R.string.reminder_channel_description)
         manager.createNotificationChannel(channel)
     }
 }

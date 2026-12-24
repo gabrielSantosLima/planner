@@ -55,6 +55,7 @@ object FallbackReason {
     const val AI_NOT_CONSENTED = "AI_NOT_CONSENTED"
     const val KEY_REMOVED = "KEY_REMOVED"
     const val AI_RETRY_EXHAUSTED = "AI_RETRY_EXHAUSTED"
+    const val RULES_MANUAL = "RULES_MANUAL"
 }
 
 data class NotificationInput(

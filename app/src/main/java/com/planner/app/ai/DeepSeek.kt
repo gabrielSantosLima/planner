@@ -28,6 +28,7 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.time.LocalDate
 import java.util.concurrent.TimeUnit
+import kotlin.random.Random
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -104,9 +105,9 @@ class DeepSeekClient @Inject constructor() {
                     if (code == 429 || code >= 500 || code == 408) {
                         lastReason = "HTTP_$code"
                         if (attempt < 2) {
-                            val retryAfter = response.header("Retry-After")?.toLongOrNull()?.coerceIn(0L, 2L)
-                                ?: (attempt + 1).toLong()
-                            delay(retryAfter * 1000L)
+                            val retryAfter = response.header("Retry-After")?.toLongOrNull()?.times(1000L)
+                            val backoff = minOf(retryAfter ?: (500L * (1L shl attempt)), 10_000L)
+                            delay(backoff + Random.nextLong(0L, 250L))
                             continue
                         }
                         return@withContext DeepSeekResult.Failure(lastReason, retryable = true, authError = false)
@@ -130,7 +131,8 @@ class DeepSeekClient @Inject constructor() {
                     else -> "NETWORK"
                 }
                 if (attempt < 2) {
-                    delay(500L * (attempt + 1))
+                    val backoff = minOf(500L * (1L shl attempt), 5_000L)
+                    delay(backoff + Random.nextLong(0L, 250L))
                     continue
                 }
             }
@@ -237,6 +239,7 @@ object DeepSeekNormalizer {
             ExtractionKind.EXPENSE, ExtractionKind.INCOME, ExtractionKind.IGNORE -> kindRaw
             else -> return null
         }
+        val extractorVersion = "$model/${PromptBuilder.PROMPT_VERSION}"
         if (kind == ExtractionKind.IGNORE) {
             return ExtractionResult(
                 kind = kind,
@@ -245,14 +248,14 @@ object DeepSeekNormalizer {
                 description = null,
                 categoryName = null,
                 provider = Provider.DEEPSEEK,
-                extractorVersion = model,
+                extractorVersion = extractorVersion,
             )
         }
         val amountRaw = obj["amount"]?.jsonPrimitive?.contentOrNull
         val amountCents = parseAmount(amountRaw)
         if (amountCents == null || amountCents <= 0) return null
         val dateRaw = obj["date"]?.jsonPrimitive?.contentOrNull
-        val dateEpoch = parseDate(dateRaw, referenceEpochDay) ?: referenceEpochDay
+        val dateEpoch = parseDate(dateRaw, referenceEpochDay) ?: return null
         val description = obj["description"]?.jsonPrimitive?.contentOrNull?.trim()?.takeIf { it.isNotBlank() }?.take(160)
         val categoryRaw = obj["category"]?.jsonPrimitive?.contentOrNull
         val categoryType = if (kind == ExtractionKind.INCOME) TxType.INCOME else TxType.EXPENSE
@@ -265,7 +268,7 @@ object DeepSeekNormalizer {
             description = description,
             categoryName = categoryName,
             provider = Provider.DEEPSEEK,
-            extractorVersion = model,
+            extractorVersion = extractorVersion,
         )
     }
 
@@ -291,13 +294,15 @@ object DeepSeekNormalizer {
 
     private fun parseDate(raw: String?, referenceEpochDay: Long): Long? {
         if (raw.isNullOrBlank()) return referenceEpochDay
-        val normalized = TextNormalizer.normalize(raw)
+        val rawTrim = raw.trim()
+        if (rawTrim.isEmpty()) return referenceEpochDay
+        val normalized = TextNormalizer.normalize(rawTrim)
         if (normalized == "hoje") return referenceEpochDay
         if (normalized == "ontem") return referenceEpochDay - 1
         return try {
-            LocalDate.parse(raw.trim()).toEpochDay()
+            LocalDate.parse(rawTrim).toEpochDay()
         } catch (_: Exception) {
-            val match = dateRegex.find(raw)
+            val match = dateRegex.find(rawTrim)
             if (match != null) {
                 val day = match.groupValues[1].toIntOrNull()
                 val month = match.groupValues[2].toIntOrNull()

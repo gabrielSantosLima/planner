@@ -176,7 +176,7 @@ class PlannerViewModel @Inject constructor(
     }
 
     fun processPendingWithRules() = runAction {
-        val count = repository.drainPendingWithRules(FallbackReason.AI_DISABLED)
+        val count = repository.drainPendingWithRules(FallbackReason.RULES_MANUAL)
         message.value = context.getString(R.string.pending_processed_rules, count)
     }
 
